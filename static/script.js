@@ -2,14 +2,18 @@
 // JINGLECARDS - MAIN JAVASCRIPT
 // =====================================
 
-// Theme selection
+// =====================================
+// THEME SELECTION
+// =====================================
 
 function chooseTheme(theme) {
     localStorage.setItem("selectedTheme", theme);
     window.location.href = "/create";
 }
 
-// Theme designs
+// =====================================
+// THEME DESIGNS
+// =====================================
 
 const themeDesigns = {
     classic: ["#174b34", "#08271d", "#e8c779"],
@@ -26,10 +30,14 @@ const themeDesigns = {
     aurora: ["#3b8290", "#34265f", "#d9f5ff"]
 };
 
-// Apply selected theme
+// =====================================
+// APPLY SELECTED THEME
+// =====================================
 
 function applyTheme() {
-    const selectedTheme = localStorage.getItem("selectedTheme") || "classic";
+    const selectedTheme =
+        localStorage.getItem("selectedTheme") || "classic";
+
     const design = themeDesigns[selectedTheme];
     const card = document.getElementById("christmas-card");
 
@@ -42,14 +50,17 @@ function applyTheme() {
     }
 }
 
-// Live text preview
+// =====================================
+// LIVE TEXT PREVIEW
+// =====================================
 
 const titleInput = document.getElementById("title-input");
 const cardTitle = document.getElementById("card-title");
 
 if (titleInput && cardTitle) {
     titleInput.addEventListener("input", function () {
-        cardTitle.textContent = this.value || "Merry Christmas";
+        cardTitle.textContent =
+            this.value || "Merry Christmas";
     });
 }
 
@@ -62,17 +73,21 @@ const cardSignature = document.getElementById("card-signature");
 if (messageInput && cardMessage) {
     messageInput.addEventListener("input", function () {
         cardMessage.textContent =
-            this.value || "Wishing you a season filled with joy and magic!";
+            this.value ||
+            "Wishing you a season filled with joy and magic!";
     });
 }
 
 if (signatureInput && cardSignature) {
     signatureInput.addEventListener("input", function () {
-        cardSignature.textContent = this.value || "With love ❤️";
+        cardSignature.textContent =
+            this.value || "With love ❤️";
     });
 }
 
-// Font selection
+// =====================================
+// FONT SELECTION
+// =====================================
 
 const fontSelect = document.getElementById("font-select");
 const christmasCard = document.getElementById("christmas-card");
@@ -87,10 +102,13 @@ if (fontSelect && christmasCard) {
 // DECORATIONS AND HISTORY
 // =====================================
 
-const cardDecorations = document.getElementById("card-decorations");
+const cardDecorations =
+    document.getElementById("card-decorations");
 
 let selectedDecoration = null;
-const boundDecorations= new WeakSet();
+
+const boundDecorations = new WeakSet();
+
 let undoStack = [];
 let redoStack = [];
 
@@ -106,42 +124,65 @@ function saveHistory() {
     redoStack = [];
 }
 
-// Reattach functionality after history restoration
+// =====================================
+// SELECT DECORATION
+// =====================================
+
+function selectDecoration(item) {
+
+    if (selectedDecoration) {
+        selectedDecoration.classList.remove(
+            "selected-decoration"
+        );
+    }
+
+    selectedDecoration = item;
+
+    item.classList.add("selected-decoration");
+
+    const slider =
+        document.getElementById("decoration-size");
+
+    const value =
+        document.getElementById("decoration-size-value");
+
+    if (slider && value) {
+        const size = parseInt(item.style.fontSize) || 35;
+
+        slider.value = size;
+        value.textContent = size + "px";
+    }
+}
+
+// =====================================
+// RESTORE DECORATION EVENTS
+// =====================================
 
 function restoreDecorationEvents() {
 
-    if (!cardDecorations) return;
+    if (!cardDecorations || !christmasCard) return;
 
-    const items = cardDecorations.querySelectorAll(".card-decoration");
+    const items =
+        cardDecorations.querySelectorAll(".card-decoration");
 
     items.forEach(function (item) {
-        if (boundDecorations.has(item)) return; blundDecorations.add(item);
 
-        item.addEventListener("click", function () {
+        // Prevent duplicate event handlers
+        if (boundDecorations.has(item)) return;
 
-            if (selectedDecoration) {
-                selectedDecoration.classList.remove("selected-decoration");
-            }
+        boundDecorations.add(item);
 
-            selectedDecoration = item;
-            item.classList.add("selected-decoration");
-
-            const slider = document.getElementById("decoration-size");
-            const value = document.getElementById("decoration-size-value");
-
-            if (slider && value) {
-                slider.value = parseInt(item.style.fontSize) || 35;
-                value.textContent = slider.value + "px";
-            }
-        });
-
+        // Select and drag decoration
         item.addEventListener("pointerdown", function (event) {
+
+            if (event.button !== 0) return;
 
             event.preventDefault();
 
-            const rect = christmasCard.getBoundingClientRect();
+            selectDecoration(item);
 
-            saveHistory();
+            const rect =
+                christmasCard.getBoundingClientRect();
 
             const startX = event.clientX;
             const startY = event.clientY;
@@ -149,8 +190,11 @@ function restoreDecorationEvents() {
             const startLeft = item.offsetLeft;
             const startTop = item.offsetTop;
 
+            let hasMoved = false;
+
             item.style.left = startLeft + "px";
             item.style.top = startTop + "px";
+
             item.style.right = "auto";
             item.style.bottom = "auto";
 
@@ -159,6 +203,11 @@ function restoreDecorationEvents() {
             item.setPointerCapture(event.pointerId);
 
             function moveDecoration(e) {
+
+                if (!hasMoved) {
+                    saveHistory();
+                    hasMoved = true;
+                }
 
                 const newLeft = Math.max(
                     0,
@@ -184,19 +233,43 @@ function restoreDecorationEvents() {
 
                 item.style.cursor = "grab";
 
-                item.removeEventListener("pointermove", moveDecoration);
-                item.removeEventListener("pointerup", stopDragging);
-                item.removeEventListener("pointercancel", stopDragging);
+                item.removeEventListener(
+                    "pointermove",
+                    moveDecoration
+                );
+
+                item.removeEventListener(
+                    "pointerup",
+                    stopDragging
+                );
+
+                item.removeEventListener(
+                    "pointercancel",
+                    stopDragging
+                );
             }
 
-            item.addEventListener("pointermove", moveDecoration);
-            item.addEventListener("pointerup", stopDragging);
-            item.addEventListener("pointercancel", stopDragging);
+            item.addEventListener(
+                "pointermove",
+                moveDecoration
+            );
+
+            item.addEventListener(
+                "pointerup",
+                stopDragging
+            );
+
+            item.addEventListener(
+                "pointercancel",
+                stopDragging
+            );
         });
     });
 }
 
-// Add decorations
+// =====================================
+// ADD DECORATIONS
+// =====================================
 
 function addDecoration(decoration) {
 
@@ -208,6 +281,7 @@ function addDecoration(decoration) {
 
     item.textContent = decoration;
     item.className = "card-decoration";
+
     item.style.fontSize = "35px";
     item.style.touchAction = "none";
     item.style.cursor = "grab";
@@ -217,19 +291,26 @@ function addDecoration(decoration) {
     restoreDecorationEvents();
 }
 
-// Clear decorations
+// =====================================
+// CLEAR DECORATIONS
+// =====================================
 
 function clearDecorations() {
 
-    if (!cardDecorations || !cardDecorations.children.length) return;
+    if (!cardDecorations) return;
+
+    if (!cardDecorations.children.length) return;
 
     saveHistory();
 
     cardDecorations.innerHTML = "";
+
     selectedDecoration = null;
 }
 
-// Undo
+// =====================================
+// UNDO
+// =====================================
 
 function undoAction() {
 
@@ -244,7 +325,9 @@ function undoAction() {
     restoreDecorationEvents();
 }
 
-// Redo
+// =====================================
+// REDO
+// =====================================
 
 function redoAction() {
 
@@ -259,7 +342,9 @@ function redoAction() {
     restoreDecorationEvents();
 }
 
-// Apply theme when editor opens
+// =====================================
+// APPLY THEME
+// =====================================
 
 applyTheme();
 
@@ -267,8 +352,11 @@ applyTheme();
 // CARD BACKGROUND EFFECTS
 // =====================================
 
-const backgroundSelect = document.getElementById("background-select");
-const cardEffects = document.getElementById("card-effects");
+const backgroundSelect =
+    document.getElementById("background-select");
+
+const cardEffects =
+    document.getElementById("card-effects");
 
 function applyCardEffect(effect) {
 
@@ -281,23 +369,24 @@ function applyCardEffect(effect) {
     let symbols = [];
 
     if (effect === "snow") {
+
         count = 25;
         className = "snowflake-effect";
         symbols = ["❄", "❅", "❆"];
-    }
 
-    else if (effect === "gold") {
+    } else if (effect === "gold") {
+
         count = 20;
         className = "sparkle-effect";
         symbols = ["✨", "✦", "✧"];
-    }
 
-    else if (effect === "bokeh") {
+    } else if (effect === "bokeh") {
+
         count = 14;
         className = "bokeh-effect";
-    }
 
-    else if (effect === "gradient") {
+    } else if (effect === "gradient") {
+
         count = 7;
         className = "aurora-effect";
     }
@@ -307,33 +396,46 @@ function applyCardEffect(effect) {
         const particle = document.createElement("span");
 
         particle.className = className;
-        particle.style.left = Math.random() * 95 + "%";
-        particle.style.animationDelay = Math.random() * 4 + "s";
+
+        particle.style.left =
+            Math.random() * 95 + "%";
+
+        particle.style.animationDelay =
+            Math.random() * 4 + "s";
 
         if (effect === "snow") {
 
             particle.textContent =
-                symbols[Math.floor(Math.random() * symbols.length)];
+                symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
 
             particle.style.fontSize =
                 (12 + Math.random() * 15) + "px";
 
             particle.style.animationDuration =
                 (4 + Math.random() * 5) + "s";
-        }
 
-        else if (effect === "gold") {
+        } else if (effect === "gold") {
 
             particle.textContent =
-                symbols[Math.floor(Math.random() * symbols.length)];
+                symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
 
-            particle.style.top = Math.random() * 90 + "%";
-        }
+            particle.style.top =
+                Math.random() * 90 + "%";
 
-        else if (effect === "bokeh" || effect === "gradient") {
+        } else if (
+            effect === "bokeh" ||
+            effect === "gradient"
+        ) {
 
-            particle.style.top = Math.random() * 90 + "%";
-            particle.style.animationDelay = Math.random() * 3 + "s";
+            particle.style.top =
+                Math.random() * 90 + "%";
+
+            particle.style.animationDelay =
+                Math.random() * 3 + "s";
         }
 
         cardEffects.appendChild(particle);
@@ -350,28 +452,66 @@ if (backgroundSelect) {
 // DECORATION RESIZING
 // =====================================
 
-const decorationSize = document.getElementById("decoration-size");
-const decorationSizeValue = document.getElementById("decoration-size-value");
+const decorationSize =
+    document.getElementById("decoration-size");
+
+const decorationSizeValue =
+    document.getElementById("decoration-size-value");
+
+let resizeBefore = null;
 
 if (decorationSize) {
 
     decorationSize.addEventListener("pointerdown", function () {
-        if (selectedDecoration) saveHistory();
+
+        if (selectedDecoration) {
+            resizeBefore = cardDecorations.innerHTML;
+        }
+    });
+
+    decorationSize.addEventListener("keydown", function () {
+
+        if (selectedDecoration && resizeBefore === null) {
+            resizeBefore = cardDecorations.innerHTML;
+        }
     });
 
     decorationSize.addEventListener("input", function () {
 
         if (selectedDecoration) {
-            selectedDecoration.style.fontSize = this.value + "px";
+            selectedDecoration.style.fontSize =
+                this.value + "px";
         }
 
         if (decorationSizeValue) {
-            decorationSizeValue.textContent = this.value + "px";
+            decorationSizeValue.textContent =
+                this.value + "px";
         }
+    });
+
+    decorationSize.addEventListener("change", function () {
+
+        if (
+            selectedDecoration &&
+            resizeBefore !== null &&
+            resizeBefore !== cardDecorations.innerHTML
+        ) {
+            undoStack.push(resizeBefore);
+
+            if (undoStack.length > 50) {
+                undoStack.shift();
+            }
+
+            redoStack = [];
+        }
+
+        resizeBefore = null;
     });
 }
 
-// Remove selected decoration
+// =====================================
+// REMOVE SELECTED DECORATION
+// =====================================
 
 function removeSelectedDecoration() {
 
@@ -380,6 +520,7 @@ function removeSelectedDecoration() {
     saveHistory();
 
     selectedDecoration.remove();
+
     selectedDecoration = null;
 }
 
@@ -389,9 +530,14 @@ function removeSelectedDecoration() {
 
 function previewCard() {
 
-    const editorTools = document.getElementById("editor-tools");
-    const previewButton = document.getElementById("preview-button");
-    const editButton = document.getElementById("edit-button");
+    const editorTools =
+        document.getElementById("editor-tools");
+
+    const previewButton =
+        document.getElementById("preview-button");
+
+    const editButton =
+        document.getElementById("edit-button");
 
     if (editorTools) {
         editorTools.style.display = "none";
@@ -404,14 +550,22 @@ function previewCard() {
     if (editButton) {
         editButton.hidden = false;
     }
-
 }
+
+// =====================================
+// RETURN TO EDIT MODE
+// =====================================
 
 function editCard() {
 
-    const editorTools = document.getElementById("editor-tools");
-    const previewButton = document.getElementById("preview-button");
-    const editButton = document.getElementById("edit-button");
+    const editorTools =
+        document.getElementById("editor-tools");
+
+    const previewButton =
+        document.getElementById("preview-button");
+
+    const editButton =
+        document.getElementById("edit-button");
 
     if (editorTools) {
         editorTools.style.display = "block";
@@ -424,5 +578,4 @@ function editCard() {
     if (editButton) {
         editButton.hidden = true;
     }
-
 }
