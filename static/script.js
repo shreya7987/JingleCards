@@ -79,3 +79,16 @@ if (signatureInput) {
 // Run when editor opens
 
 applyTheme();
+
+// Font selection
+
+const fontSelect = document.getElementById("font-select");
+
+if (fontSelect) {
+    fontSelect.addEventListener("change", function () {
+        const selectedFont = this.value;
+
+        document.getElementById("christmas-card").style.fontFamily =
+            selectedFont;
+    });
+}
