@@ -520,3 +520,9 @@ if (backgroundSelect && christmasCard) {
 .card-decoration:active {
     cursor: grabbing;
 }
+.card-decoration.selected-decoration {
+    outline: 2px dashed #f8df91;
+    outline-offset: 5px;
+    border-radius: 8px;
+    filter: drop-shadow(0 0 8px gold);
+}
