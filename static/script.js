@@ -90,6 +90,7 @@ if (fontSelect && christmasCard) {
 const cardDecorations = document.getElementById("card-decorations");
 
 let selectedDecoration = null;
+const boundDecorations= new WeakSet();
 let undoStack = [];
 let redoStack = [];
 
@@ -114,6 +115,7 @@ function restoreDecorationEvents() {
     const items = cardDecorations.querySelectorAll(".card-decoration");
 
     items.forEach(function (item) {
+        if (boundDecorations.has(item)) return; blundDecorations.add(item);
 
         item.addEventListener("click", function () {
 
