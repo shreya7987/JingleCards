@@ -19,114 +19,173 @@
 
     <main class="editor-container">
 
+        <!-- CHRISTMAS CARD PREVIEW -->
         <section class="card-preview">
             <div id="christmas-card">
                 <div id="card-decorations"></div>
                 <div id="card-effects"></div>
+
                 <h2 id="card-title">Merry Christmas</h2>
+
                 <p id="card-message">
                     Wishing you a season filled with joy and magic!
                 </p>
+
                 <p id="card-signature">With love ❤️</p>
             </div>
         </section>
 
-        <section class="editor-controls">
-            <h2>Personalise Your Card</h2>
-            
-<label for="title-input">Card title</label>
-<input type="text"
-       id="title-input"
-       placeholder="Enter your card title...">
-            
-            <label for="message-input">Your message</label>
-            <textarea id="message-input"
-                      placeholder="Write your Christmas wishes..."></textarea>
+        <!-- PREVIEW AND EDIT BUTTONS -->
+        <div class="preview-actions">
 
-            <label for="signature-input">Your signature</label>
-            <input type="text"
-                   id="signature-input"
-                   placeholder="From...">
-            
-<label for="font-select">Choose your font</label>
+            <button type="button"
+                    id="preview-button"
+                    onclick="previewCard()">
+                👁️ Preview Card
+            </button>
 
-<select id="font-select">
-    <option value="Georgia">Elegant Serif</option>
-    <option value="Arial">Modern Sans</option>
-    <option value="cursive">Handwritten</option>
-    <option value="monospace">Classic Typewriter</option>
-    <option value="Trebuchet MS">Festive Modern</option>
-</select>
-        </section>
+            <button type="button"
+                    id="edit-button"
+                    onclick="editCard()"
+                    hidden>
+                ✏️ Edit Card
+            </button>
 
-        <label for="decoration-select">Add Christmas decorations</label>
-
-<div class="decoration-options">
-
-    <button type="button" onclick="addDecoration('🎄')">🎄 Tree</button>
-
-    <button type="button" onclick="addDecoration('⭐')">⭐ Stars</button>
-
-    <button type="button" onclick="addDecoration('❄️')">❄️ Snow</button>
-
-    <button type="button" onclick="addDecoration('🎀')">🎀 Ribbon</button>
-
-    <button type="button" onclick="addDecoration('🎁')">🎁 Gift</button>
-
-    <button type="button" onclick="addDecoration('🔔')">🔔 Bells</button>
-
-    <button type="button" onclick="addDecoration('✨')">✨ Lights</button>
-
-</div>
-
-        <div class="history-buttons">
-    <button type="button" onclick="undoAction()">
-        ↶ Undo
-    </button>
-
-    <button type="button" onclick="redoAction()">
-        ↷ Redo
-    </button>
         </div>
-<button type="button" onclick="clearDecorations()">
-    Clear Decorations
-</button>
-<label for="decoration-size">Resize Selected Decoration</label>
-<input
-    type="range"
-    id="decoration-size"
-    min="20"
-    max="100"
-    value="35"
->
-<p id="decoration-size-value">35px</p>
 
-<button type="button" onclick="removeSelectedDecoration()">
-    Remove Selected Decoration
-</button>
-        <label for="background-select">
-    Choose Card Background
-</label>
+        <!-- ALL EDITING CONTROLS -->
+        <div id="editor-tools">
 
-<select id="background-select">
+            <section class="editor-controls">
 
-    <option value="default">Classic Christmas</option>
+                <h2>Personalise Your Card</h2>
 
-    <option value="snow">Snowfall ❄️</option>
+                <label for="title-input">Card title</label>
+                <input type="text"
+                       id="title-input"
+                       placeholder="Enter your card title...">
 
-    <option value="gold">Golden Sparkles ✨</option>
+                <label for="message-input">Your message</label>
+                <textarea id="message-input"
+                          placeholder="Write your Christmas wishes..."></textarea>
 
-    <option value="bokeh">Glowing Bokeh Lights 🌟</option>
+                <label for="signature-input">Your signature</label>
+                <input type="text"
+                       id="signature-input"
+                       placeholder="From...">
 
-    <option value="gradient">Festive Gradient 🎄</option>
+                <label for="font-select">Choose your font</label>
 
-    <option value="minimal">Minimal Elegance 🤍</option>
+                <select id="font-select">
+                    <option value="Georgia">Elegant Serif</option>
+                    <option value="Arial">Modern Sans</option>
+                    <option value="cursive">Handwritten</option>
+                    <option value="monospace">Classic Typewriter</option>
+                    <option value="Trebuchet MS">Festive Modern</option>
+                </select>
 
-</select>
-<div id="decoration-preview"></div>
+            </section>
+
+            <!-- DECORATIONS -->
+            <label for="decoration-select">
+                Add Christmas decorations
+            </label>
+
+            <div class="decoration-options">
+
+                <button type="button" onclick="addDecoration('🎄')">
+                    🎄 Tree
+                </button>
+
+                <button type="button" onclick="addDecoration('⭐')">
+                    ⭐ Stars
+                </button>
+
+                <button type="button" onclick="addDecoration('❄️')">
+                    ❄️ Snow
+                </button>
+
+                <button type="button" onclick="addDecoration('🎀')">
+                    🎀 Ribbon
+                </button>
+
+                <button type="button" onclick="addDecoration('🎁')">
+                    🎁 Gift
+                </button>
+
+                <button type="button" onclick="addDecoration('🔔')">
+                    🔔 Bells
+                </button>
+
+                <button type="button" onclick="addDecoration('✨')">
+                    ✨ Lights
+                </button>
+
+            </div>
+
+            <!-- UNDO AND REDO -->
+            <div class="history-buttons">
+
+                <button type="button" onclick="undoAction()">
+                    ↶ Undo
+                </button>
+
+                <button type="button" onclick="redoAction()">
+                    ↷ Redo
+                </button>
+
+            </div>
+
+            <button type="button" onclick="clearDecorations()">
+                Clear Decorations
+            </button>
+
+            <!-- RESIZE DECORATIONS -->
+            <label for="decoration-size">
+                Resize Selected Decoration
+            </label>
+
+            <input type="range"
+                   id="decoration-size"
+                   min="20"
+                   max="100"
+                   value="35">
+
+            <p id="decoration-size-value">35px</p>
+
+            <button type="button"
+                    onclick="removeSelectedDecoration()">
+                Remove Selected Decoration
+            </button>
+
+            <!-- BACKGROUND EFFECTS -->
+            <label for="background-select">
+                Choose Card Background
+            </label>
+
+            <select id="background-select">
+
+                <option value="default">Classic Christmas</option>
+
+                <option value="snow">Snowfall ❄️</option>
+
+                <option value="gold">Golden Sparkles ✨</option>
+
+                <option value="bokeh">Glowing Bokeh Lights 🌟</option>
+
+                <option value="gradient">Festive Gradient 🎄</option>
+
+                <option value="minimal">Minimal Elegance 🤍</option>
+
+            </select>
+
+            <div id="decoration-preview"></div>
+
+        </div>
 
     </main>
 
-    <script src="{{ url_for('static', filename='script.js' ) }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
 </html>
