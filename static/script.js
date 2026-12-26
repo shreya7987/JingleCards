@@ -1221,3 +1221,15 @@ async function shareMore() {
         await downloadPNG();
     }
 }
+// FONT SIZE CONTROL
+const textSizeSelect = document.getElementById("text-size-select");
+
+if (textSizeSelect) {
+    textSizeSelect.addEventListener("change", function () {
+        const size = this.value;
+
+        document.getElementById("card-title").style.fontSize = size + "px";
+        document.getElementById("card-message").style.fontSize = size + "px";
+        document.getElementById("card-signature").style.fontSize = size + "px";
+    });
+}
