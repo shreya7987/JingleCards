@@ -112,3 +112,19 @@ function clearDecorations() {
 // Apply theme when editor opens
 
 applyTheme();
+// =====================================
+// CARD BACKGROUND SELECTION
+// =====================================
+
+const backgroundSelect = document.getElementById("background-select");
+
+if (backgroundSelect && christmasCard) {
+
+    backgroundSelect.addEventListener("change", function () {
+
+        const selectedBackground = this.value;
+
+        christmasCard.dataset.background = selectedBackground;
+
+    });
+}
