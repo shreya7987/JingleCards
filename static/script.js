@@ -588,3 +588,186 @@ function editCard() {
         christmasCard.style.pointerEvents = "auto";
     }
 }
+// =====================================
+// JINGLECARDS - DOWNLOAD AND SHARE
+// =====================================
+
+// Generate Christmas card image
+
+async function generateCardImage() {
+
+    const card = document.getElementById("christmas-card");
+
+    if (!card) {
+        alert("Card could not be found!");
+        return null;
+    }
+
+    if (typeof html2canvas === "undefined") {
+        alert("Image library is not loaded. Please refresh the page.");
+        return null;
+    }
+
+    try {
+        const canvas = await html2canvas(card, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: null
+        });
+
+        return await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/png");
+        });
+
+    } catch (error) {
+        console.error("Card image error:", error);
+        alert("Unable to create your card image.");
+        return null;
+    }
+}
+
+
+// Download card image
+
+async function downloadCard() {
+
+    const blob = await generateCardImage();
+
+    if (!blob) return;
+
+    const imageURL = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = imageURL;
+    link.download = "My-Christmas-Card.png";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(imageURL), 1000);
+}
+
+
+// Open share panel
+
+function shareCard() {
+
+    const panel = document.getElementById("share-panel");
+
+    if (panel) {
+        panel.hidden = false;
+    }
+}
+
+
+// Close share panel
+
+function closeSharePanel() {
+
+    const panel = document.getElementById("share-panel");
+
+    if (panel) {
+        panel.hidden = true;
+    }
+}
+
+
+// WhatsApp sharing
+
+async function shareWhatsApp() {
+
+    await downloadCard();
+
+    const message = encodeURIComponent(
+        "🎄 Merry Christmas! Here's a Christmas card I created with JingleCards!"
+    );
+
+    window.open(
+        "https://wa.me/?text=" + message,
+        "_blank"
+    );
+}
+
+
+// Email sharing
+
+async function shareEmail() {
+
+    await downloadCard();
+
+    const subject = encodeURIComponent(
+        "My Christmas Greeting Card 🎄"
+    );
+
+    const body = encodeURIComponent(
+        "Merry Christmas!\n\nI created this special Christmas card with JingleCards.\n\nPlease find the downloaded card image attached."
+    );
+
+    window.location.href =
+        "mailto:?subject=" + subject + "&body=" + body;
+}
+
+
+// Telegram sharing
+
+async function shareTelegram() {
+
+    await downloadCard();
+
+    const message = encodeURIComponent(
+        "🎄 Merry Christmas! Check out my Christmas card created with JingleCards!"
+    );
+
+    window.open(
+        "https://t.me/share/url?url=&text=" + message,
+        "_blank"
+    );
+}
+
+
+// More sharing options
+
+async function shareMore() {
+
+    const blob = await generateCardImage();
+
+    if (!blob) return;
+
+    const file = new File(
+        [blob],
+        "My-Christmas-Card.png",
+        { type: "image/png" }
+    );
+
+    if (
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+    ) {
+
+        try {
+
+            await navigator.share({
+                title: "My Christmas Card",
+                text: "Merry Christmas! 🎄",
+                files: [file]
+            });
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                console.error("Sharing failed:", error);
+                alert("Sharing was unsuccessful. Please download your card instead.");
+            }
+
+        }
+
+    } else {
+
+        alert("Direct image sharing is not supported here. Your card will be downloaded instead.");
+
+        await downloadCard();
+    }
+}
