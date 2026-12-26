@@ -187,7 +187,7 @@ function addDecoration(decoration) {
 function clearDecorations() {
     if (cardDecorations) {
         cardDecorations.innerHTML = "";
-        selectedDecorations = null;
+        selectedDecoration = null;
     }
 }
 
