@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Your Theme | JingleCards</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="themes-page">
+
+    <header class="themes-header">
+
+        <p class="theme-subtitle">✦ JINGLE ALL THE WAY ✦</p>
+
+        <h1>Choose Your Christmas Magic</h1>
+
+        <p>
+            Every greeting deserves a little magic.
+            Find the perfect style for your Christmas wishes.
+        </p>
+
+    </header>
+
+    <section class="theme-container">
+
+        <div class="theme-card red-theme">
+            <div class="theme-icon">🎄</div>
+            <h2>Classic Christmas</h2>
+            <p>Traditional festive charm with red, green and gold.</p>
+            <button onclick="chooseTheme('classic')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card pink-theme">
+            <div class="theme-icon">🎀</div>
+            <h2>Pink Fantasy</h2>
+            <p>Soft pink dreams, sparkling ribbons and lovely ornaments.</p>
+            <button onclick="chooseTheme('pink')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card winter-theme">
+            <div class="theme-icon">❄️</div>
+            <h2>Winter Wonderland</h2>
+            <p>A magical snowy world filled with winter beauty.</p>
+            <button onclick="chooseTheme('winter')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card gold-theme">
+            <div class="theme-icon">⭐</div>
+            <h2>Golden Glow</h2>
+            <p>Elegant golden lights and luxurious festive sparkle.</p>
+            <button onclick="chooseTheme('gold')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card cute-theme">
+            <div class="theme-icon">🧸</div>
+            <h2>Cute Christmas</h2>
+            <p>Adorable characters and cheerful Christmas colours.</p>
+            <button onclick="chooseTheme('cute')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card cozy-theme">
+            <div class="theme-icon">☕</div>
+            <h2>Cozy Christmas</h2>
+            <p>Warm fireplaces, soft blankets and peaceful moments.</p>
+            <button onclick="chooseTheme('cozy')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card midnight-theme">
+            <div class="theme-icon">🌙</div>
+            <h2>Midnight Magic</h2>
+            <p>A mysterious Christmas night filled with glowing stars.</p>
+            <button onclick="chooseTheme('midnight')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card minimal-theme">
+            <div class="theme-icon">🤍</div>
+            <h2>Minimal Elegance</h2>
+            <p>Simple, graceful and timeless festive designs.</p>
+            <button onclick="chooseTheme('minimal')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card vintage-theme">
+            <div class="theme-icon">🎁</div>
+            <h2>Vintage Christmas</h2>
+            <p>Classic nostalgic charm inspired by old Christmas cards.</p>
+            <button onclick="chooseTheme('vintage')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card candy-theme">
+            <div class="theme-icon">🍬</div>
+            <h2>Candy Cane Dreams</h2>
+            <p>Sweet peppermint colours and playful festive patterns.</p>
+            <button onclick="chooseTheme('candy')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card forest-theme">
+            <div class="theme-icon">🌲</div>
+            <h2>Enchanted Forest</h2>
+            <p>Beautiful woodland scenery and magical greenery.</p>
+            <button onclick="chooseTheme('forest')">Create Card ✨</button>
+        </div>
+
+        <div class="theme-card aurora-theme">
+            <div class="theme-icon">🌌</div>
+            <h2>Aurora Christmas</h2>
+            <p>Dreamy northern lights and breathtaking winter skies.</p>
+            <button onclick="chooseTheme('aurora')">Create Card ✨</button>
+        </div>
+
+    </section>
+
+    <footer class="themes-footer">
+        Made with Christmas magic ❤️ | JingleCards
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
