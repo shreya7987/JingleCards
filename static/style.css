@@ -399,3 +399,51 @@ button:hover {
         min-height: 350px;
     }
 }
+/* =================================
+   CHRISTMAS CARD DECORATIONS
+================================= */
+
+#card-decorations {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    pointer-events: none;
+}
+
+.card-decoration {
+    font-size: 38px;
+    filter: drop-shadow(0 3px 5px #0005);
+    animation: decorationPop 0.4s ease;
+}
+
+@keyframes decorationPop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Decoration selector */
+
+#decoration-select,
+#font-select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: 1px solid #e8c779;
+    border-radius: 10px;
+    background: #071b18;
+    color: white;
+    font-size: 15px;
+    font-family: Georgia, serif;
+}
