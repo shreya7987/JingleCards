@@ -2,6 +2,7 @@
 // JINGLECARDS - MAIN JAVASCRIPT
 // =====================================
 
+
 // =====================================
 // THEME SELECTION
 // =====================================
@@ -10,6 +11,7 @@ function chooseTheme(theme) {
     localStorage.setItem("selectedTheme", theme);
     window.location.href = "/create";
 }
+
 
 // =====================================
 // THEME DESIGNS
@@ -30,6 +32,7 @@ const themeDesigns = {
     aurora: ["#3b8290", "#34265f", "#d9f5ff"]
 };
 
+
 // =====================================
 // APPLY THEME
 // =====================================
@@ -39,7 +42,9 @@ function applyTheme() {
         localStorage.getItem("selectedTheme") || "classic";
 
     const design = themeDesigns[selectedTheme];
-    const card = document.getElementById("christmas-card");
+
+    const card =
+        document.getElementById("christmas-card");
 
     if (card && design) {
         card.style.background =
@@ -50,12 +55,16 @@ function applyTheme() {
     }
 }
 
+
 // =====================================
 // LIVE TEXT PREVIEW
 // =====================================
 
-const titleInput = document.getElementById("title-input");
-const cardTitle = document.getElementById("card-title");
+const titleInput =
+    document.getElementById("title-input");
+
+const cardTitle =
+    document.getElementById("card-title");
 
 if (titleInput && cardTitle) {
     titleInput.addEventListener("input", function () {
@@ -64,11 +73,17 @@ if (titleInput && cardTitle) {
     });
 }
 
-const messageInput = document.getElementById("message-input");
-const signatureInput = document.getElementById("signature-input");
+const messageInput =
+    document.getElementById("message-input");
 
-const cardMessage = document.getElementById("card-message");
-const cardSignature = document.getElementById("card-signature");
+const signatureInput =
+    document.getElementById("signature-input");
+
+const cardMessage =
+    document.getElementById("card-message");
+
+const cardSignature =
+    document.getElementById("card-signature");
 
 if (messageInput && cardMessage) {
     messageInput.addEventListener("input", function () {
@@ -85,18 +100,23 @@ if (signatureInput && cardSignature) {
     });
 }
 
+
 // =====================================
 // FONT SELECTION
 // =====================================
 
-const fontSelect = document.getElementById("font-select");
-const christmasCard = document.getElementById("christmas-card");
+const fontSelect =
+    document.getElementById("font-select");
+
+const christmasCard =
+    document.getElementById("christmas-card");
 
 if (fontSelect && christmasCard) {
     fontSelect.addEventListener("change", function () {
         christmasCard.style.fontFamily = this.value;
     });
 }
+
 
 // =====================================
 // DECORATIONS AND HISTORY
@@ -123,6 +143,7 @@ function saveHistory() {
 
     redoStack = [];
 }
+
 
 // =====================================
 // SELECT DECORATION
@@ -152,6 +173,7 @@ function selectDecoration(item) {
         value.textContent = size + "px";
     }
 }
+
 
 // =====================================
 // RESTORE DECORATION EVENTS
@@ -257,6 +279,7 @@ function restoreDecorationEvents() {
     });
 }
 
+
 // =====================================
 // ADD DECORATIONS
 // =====================================
@@ -281,7 +304,6 @@ function addDecoration(decoration) {
     item.style.cursor = "grab";
     item.style.zIndex = "2";
 
-    // Give every new decoration a definite position.
     const index = cardDecorations.children.length;
 
     const left = 12 + ((index * 19) % 75);
@@ -294,6 +316,7 @@ function addDecoration(decoration) {
 
     restoreDecorationEvents();
 }
+
 
 // =====================================
 // CLEAR DECORATIONS
@@ -308,6 +331,7 @@ function clearDecorations() {
     cardDecorations.innerHTML = "";
     selectedDecoration = null;
 }
+
 
 // =====================================
 // UNDO
@@ -325,6 +349,7 @@ function undoAction() {
     restoreDecorationEvents();
 }
 
+
 // =====================================
 // REDO
 // =====================================
@@ -341,11 +366,13 @@ function redoAction() {
     restoreDecorationEvents();
 }
 
+
 // =====================================
 // APPLY SELECTED THEME
 // =====================================
 
 applyTheme();
+
 
 // =====================================
 // CARD BACKGROUND EFFECTS
@@ -434,6 +461,7 @@ if (backgroundSelect) {
     });
 }
 
+
 // =====================================
 // DECORATION RESIZING
 // =====================================
@@ -494,6 +522,7 @@ if (decorationSize) {
     });
 }
 
+
 // =====================================
 // REMOVE SELECTED DECORATION
 // =====================================
@@ -508,14 +537,20 @@ function removeSelectedDecoration() {
     selectedDecoration = null;
 }
 
+
 // =====================================
 // PREVIEW MODE
 // =====================================
 
 function previewCard() {
-    const editorTools = document.getElementById("editor-tools");
-    const previewButton = document.getElementById("preview-button");
-    const editButton = document.getElementById("edit-button");
+    const editorTools =
+        document.getElementById("editor-tools");
+
+    const previewButton =
+        document.getElementById("preview-button");
+
+    const editButton =
+        document.getElementById("edit-button");
 
     if (editorTools) editorTools.style.display = "none";
     if (previewButton) previewButton.hidden = true;
@@ -537,14 +572,20 @@ function previewCard() {
     }
 }
 
+
 // =====================================
 // EDIT MODE
 // =====================================
 
 function editCard() {
-    const editorTools = document.getElementById("editor-tools");
-    const previewButton = document.getElementById("preview-button");
-    const editButton = document.getElementById("edit-button");
+    const editorTools =
+        document.getElementById("editor-tools");
+
+    const previewButton =
+        document.getElementById("preview-button");
+
+    const editButton =
+        document.getElementById("edit-button");
 
     if (editorTools) editorTools.style.display = "block";
     if (previewButton) previewButton.hidden = false;
@@ -562,11 +603,10 @@ function editCard() {
     }
 }
 
+
 // =====================================
 // EXPORT HELPERS
 // =====================================
-
-// Make a safe visual clone for image capture.
 
 function prepareExportClone(clonedDocument) {
     const clonedCard =
@@ -575,17 +615,18 @@ function prepareExportClone(clonedDocument) {
     if (!clonedCard) return;
 
     clonedCard.style.overflow = "hidden";
-
     clonedCard.style.position = "relative";
-const selectedTheme =
-    localStorage.getItem("selectedTheme") || "classic";
 
-const design = themeDesigns[selectedTheme];
+    const selectedTheme =
+        localStorage.getItem("selectedTheme") || "classic";
 
-if (design) {
-    clonedCard.style.background =
-        `linear-gradient(145deg, ${design[0]}, ${design[1]})`;
-}
+    const design = themeDesigns[selectedTheme];
+
+    if (design) {
+        clonedCard.style.background =
+            `linear-gradient(145deg, ${design[0]}, ${design[1]})`;
+    }
+
     const decorationLayer =
         clonedCard.querySelector("#card-decorations");
 
@@ -637,12 +678,14 @@ if (design) {
     }
 }
 
+
 // =====================================
 // GENERATE PNG IMAGE
 // =====================================
 
 async function generateCardImage() {
-    const card = document.getElementById("christmas-card");
+    const card =
+        document.getElementById("christmas-card");
 
     if (!card) {
         alert("Card could not be found!");
@@ -664,25 +707,23 @@ async function generateCardImage() {
             height: card.offsetHeight,
 
             onclone: function (clonedDocument) {
-    prepareExportClone(clonedDocument);
+                prepareExportClone(clonedDocument);
 
-    const effects =
-        clonedDocument.getElementById("card-effects");
+                const effects =
+                    clonedDocument.getElementById("card-effects");
 
-    if (effects) {
-        const snowflakes =
-            effects.querySelectorAll(".snowflake-effect");
+                if (effects) {
+                    const snowflakes =
+                        effects.querySelectorAll(".snowflake-effect");
 
-        snowflakes.forEach((item, index) => {
-            item.style.animation = "none";
-            item.style.opacity = "1";
-            item.style.transform = "none";
-
-            // Distribute snowflakes across the card.
-            item.style.top = (index * 37 % 85) + "%";
-        });
-    }
-            }
+                    snowflakes.forEach((item, index) => {
+                        item.style.animation = "none";
+                        item.style.opacity = "1";
+                        item.style.transform = "none";
+                        item.style.top =
+                            (index * 37 % 85) + "%";
+                    });
+                }
             }
         });
 
@@ -698,91 +739,184 @@ async function generateCardImage() {
         return null;
     }
 }
-function drawAnimatedEffects(ctx, particles, effect, elapsed, scale, width, height) {
+
+
+// =====================================
+// DOWNLOAD PNG
+// =====================================
+
+async function downloadPNG() {
+    const blob = await generateCardImage();
+
+    if (!blob) return;
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "My-Christmas-Card.png";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 5000);
+}
+
+
+// =====================================
+// DRAW ANIMATED EFFECTS FOR GIF
+// =====================================
+
+function drawAnimatedEffects(
+    ctx,
+    particles,
+    effect,
+    elapsed,
+    scale,
+    width,
+    height
+) {
     ctx.save();
 
-    // Keep effects inside the card.
     ctx.beginPath();
     ctx.rect(0, 0, width, height);
     ctx.clip();
 
     particles.forEach(p => {
-        const phase = ((elapsed / 1000 - p.delay) % p.duration + p.duration) % p.duration;
-        let progress = phase / p.duration;
+        const phase =
+            ((elapsed / 1000 - p.delay) % p.duration + p.duration)
+            % p.duration;
+
+        const progress = phase / p.duration;
 
         const x = p.x * scale;
         const y = p.y * scale;
 
         if (effect === "snow") {
-            const travel = progress * (height + 60 * scale);
+            const travel =
+                progress * (height + 60 * scale);
+
             const opacity = progress < 0.15
                 ? progress / 0.15 * 0.9
                 : 0.9 * (1 - (progress - 0.15) / 0.85);
 
             ctx.save();
+
             ctx.globalAlpha = Math.max(0, opacity);
             ctx.translate(x, -30 * scale + travel);
             ctx.rotate(progress * Math.PI * 2);
             ctx.fillStyle = "white";
             ctx.font = `${p.size * scale}px Georgia`;
+
             ctx.fillText(p.symbol, 0, 0);
+
             ctx.restore();
         }
 
         if (effect === "gold") {
-            const opacity = 0.15 + 0.85 * (1 - Math.cos(progress * Math.PI * 2)) / 2;
-            const size = p.size * scale * (0.5 + 0.9 * (1 - Math.cos(progress * Math.PI * 2)) / 2);
+            const wave =
+                (1 - Math.cos(progress * Math.PI * 2)) / 2;
+
+            const opacity = 0.15 + 0.85 * wave;
+            const size = p.size * scale * (0.5 + 0.9 * wave);
 
             ctx.save();
+
             ctx.globalAlpha = opacity;
             ctx.fillStyle = "#ffe69a";
             ctx.shadowColor = "#ffe69a";
             ctx.shadowBlur = 12 * scale;
             ctx.font = `${size}px Georgia`;
+
             ctx.fillText(p.symbol, x, y);
+
             ctx.restore();
         }
 
         if (effect === "bokeh") {
-            const alternate = (1 - Math.cos(progress * Math.PI * 2)) / 2;
-            const radius = 13 * scale / 2 * (0.6 + alternate * 0.9);
+            const alternate =
+                (1 - Math.cos(progress * Math.PI * 2)) / 2;
+
+            const radius =
+                13 * scale / 2 * (0.6 + alternate * 0.9);
 
             ctx.save();
+
             ctx.globalAlpha = 0.2 + alternate * 0.7;
             ctx.fillStyle = "#fff1b8";
             ctx.shadowColor = "#ffe9a0";
             ctx.shadowBlur = 15 * scale;
+
             ctx.beginPath();
-            ctx.arc(x + 6.5 * scale, y + 6.5 * scale, radius, 0, Math.PI * 2);
+
+            ctx.arc(
+                x + 6.5 * scale,
+                y + 6.5 * scale,
+                radius,
+                0,
+                Math.PI * 2
+            );
+
             ctx.fill();
+
             ctx.restore();
         }
 
         if (effect === "gradient") {
-            const alternate = (1 - Math.cos(progress * Math.PI * 2)) / 2;
+            const alternate =
+                (1 - Math.cos(progress * Math.PI * 2)) / 2;
 
             ctx.save();
+
             ctx.globalAlpha = 0.1 + alternate * 0.7;
             ctx.fillStyle = "#d9f5ff";
             ctx.shadowColor = "#b9eaff";
             ctx.shadowBlur = 15 * scale;
-            ctx.translate(x + (alternate * 40 - 20) * scale, y);
+
+            ctx.translate(
+                x + (alternate * 40 - 20) * scale,
+                y
+            );
+
             ctx.beginPath();
-            ctx.ellipse(45 * scale, 1.5 * scale, 45 * scale, 1.5 * scale, 0, 0, Math.PI * 2);
+
+            ctx.ellipse(
+                45 * scale,
+                1.5 * scale,
+                45 * scale,
+                1.5 * scale,
+                0,
+                0,
+                Math.PI * 2
+            );
+
             ctx.fill();
+
             ctx.restore();
         }
     });
 
     ctx.restore();
 }
+
+
 // =====================================
-// DOWNLOAD PNG
+// DOWNLOAD ANIMATED GIF
 // =====================================
+
 async function downloadCard() {
-    const card = document.getElementById("christmas-card");
-    const effectLayer = document.getElementById("card-effects");
-    const backgroundSelect = document.getElementById("background-select");
+    const card =
+        document.getElementById("christmas-card");
+
+    const effectLayer =
+        document.getElementById("card-effects");
+
+    const backgroundSelect =
+        document.getElementById("background-select");
 
     if (!card || typeof GIF === "undefined") {
         alert("Required export libraries are not available.");
@@ -790,14 +924,12 @@ async function downloadCard() {
     }
 
     let workerURL = null;
-    let imageURL = null;
     let gifURL = null;
 
     try {
-        // Remember the selected effect.
-        const effect = backgroundSelect?.value || "default";
+        const effect =
+            backgroundSelect?.value || "default";
 
-        // Save the existing particle positions and animation settings.
         const particles = Array.from(
             effectLayer?.children || []
         ).map(particle => {
@@ -805,6 +937,7 @@ async function downloadCard() {
 
             function position(value, total, fallback) {
                 if (!value || value === "auto") return fallback;
+
                 return value.includes("%")
                     ? parseFloat(value) / 100 * total
                     : parseFloat(value);
@@ -816,26 +949,33 @@ async function downloadCard() {
                     card.offsetWidth,
                     0
                 ),
+
                 y: position(
                     particle.style.top || style.top,
                     card.offsetHeight,
                     -30
                 ),
-                delay: parseFloat(style.animationDelay) || 0,
-                duration: parseFloat(style.animationDuration) || 2,
-                size: parseFloat(style.fontSize) || 16,
+
+                delay:
+                    parseFloat(style.animationDelay) || 0,
+
+                duration:
+                    parseFloat(style.animationDuration) || 2,
+
+                size:
+                    parseFloat(style.fontSize) || 16,
+
                 symbol: particle.textContent
             };
         });
 
-        // Capture the card without the animated effect layer.
         const baseCanvas = await html2canvas(card, {
             scale: 3,
             useCORS: true,
             backgroundColor: null,
             logging: false,
 
-            onclone: function(clonedDocument) {
+            onclone: function (clonedDocument) {
                 prepareExportClone(clonedDocument);
 
                 const clonedEffects =
@@ -847,15 +987,16 @@ async function downloadCard() {
             }
         });
 
-        // Prepare a consistent canvas for every frame.
         const canvas = document.createElement("canvas");
+
         canvas.width = baseCanvas.width;
         canvas.height = baseCanvas.height;
 
         const ctx = canvas.getContext("2d");
-        const scale = canvas.width / card.offsetWidth;
 
-        // Load GIF worker.
+        const scale =
+            canvas.width / card.offsetWidth;
+
         const response = await fetch(
             "https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js"
         );
@@ -881,14 +1022,16 @@ async function downloadCard() {
             height: canvas.height
         });
 
-        // Render 18 animated frames.
         for (let i = 0; i < 18; i++) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
 
-            // Draw the unchanged card.
             ctx.drawImage(baseCanvas, 0, 0);
 
-            // Draw the selected animated effect.
             drawAnimatedEffects(
                 ctx,
                 particles,
@@ -905,10 +1048,11 @@ async function downloadCard() {
             });
         }
 
-        gif.on("finished", function(blob) {
+        gif.on("finished", function (blob) {
             gifURL = URL.createObjectURL(blob);
 
             const link = document.createElement("a");
+
             link.href = gifURL;
             link.download = "My-Christmas-Card.gif";
 
@@ -918,14 +1062,19 @@ async function downloadCard() {
 
             setTimeout(() => {
                 URL.revokeObjectURL(gifURL);
-                if (workerURL) URL.revokeObjectURL(workerURL);
+
+                if (workerURL) {
+                    URL.revokeObjectURL(workerURL);
+                }
             }, 5000);
         });
 
-        gif.on("abort", function() {
+        gif.on("abort", function () {
             alert("GIF generation was cancelled.");
 
-            if (workerURL) URL.revokeObjectURL(workerURL);
+            if (workerURL) {
+                URL.revokeObjectURL(workerURL);
+            }
         });
 
         gif.render();
@@ -933,19 +1082,28 @@ async function downloadCard() {
     } catch (error) {
         console.error("GIF export error:", error);
 
-        if (imageURL) URL.revokeObjectURL(imageURL);
-        if (workerURL) URL.revokeObjectURL(workerURL);
-        if (gifURL) URL.revokeObjectURL(gifURL);
+        if (workerURL) {
+            URL.revokeObjectURL(workerURL);
+        }
 
-        alert("Unable to generate your animated card. Please try again.");
+        if (gifURL) {
+            URL.revokeObjectURL(gifURL);
+        }
+
+        alert(
+            "Unable to generate your animated card. Please try again."
+        );
     }
 }
+
+
 // =====================================
 // SHARE PANEL
 // =====================================
 
 function shareCard() {
-    const panel = document.getElementById("share-panel");
+    const panel =
+        document.getElementById("share-panel");
 
     if (panel) {
         panel.hidden = false;
@@ -953,12 +1111,14 @@ function shareCard() {
 }
 
 function closeSharePanel() {
-    const panel = document.getElementById("share-panel");
+    const panel =
+        document.getElementById("share-panel");
 
     if (panel) {
         panel.hidden = true;
     }
 }
+
 
 // =====================================
 // WHATSAPP SHARING
@@ -976,6 +1136,7 @@ async function shareWhatsApp() {
         "_blank"
     );
 }
+
 
 // =====================================
 // EMAIL SHARING
@@ -996,6 +1157,7 @@ async function shareEmail() {
         "mailto:?subject=" + subject + "&body=" + body;
 }
 
+
 // =====================================
 // TELEGRAM SHARING
 // =====================================
@@ -1012,6 +1174,7 @@ async function shareTelegram() {
         "_blank"
     );
 }
+
 
 // =====================================
 // MORE SHARING OPTIONS
