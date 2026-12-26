@@ -761,34 +761,10 @@ function drawAnimatedEffects(ctx, particles, effect, elapsed, scale, width, heig
 // =====================================
 // DOWNLOAD PNG
 // =====================================
-
-async function downloadPNG() {
-    const blob = await generateCardImage();
-
-    if (!blob) return;
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "My-Christmas-Card.png";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => {
-        URL.revokeObjectURL(url);
-    }, 3000);
-}
-
-// =====================================
-// DOWNLOAD ANIMATED GIF
-// =====================================
-
 async function downloadCard() {
     const card = document.getElementById("christmas-card");
+    const effectLayer = document.getElementById("card-effects");
+    const backgroundSelect = document.getElementById("background-select");
 
     if (!card || typeof GIF === "undefined") {
         alert("Required export libraries are not available.");
@@ -797,27 +773,69 @@ async function downloadCard() {
 
     let workerURL = null;
     let imageURL = null;
+    let gifURL = null;
 
     try {
-        // Generate the card using the working PNG method.
-        const imageBlob = await generateCardImage();
+        // Remember the selected effect.
+        const effect = backgroundSelect?.value || "default";
 
-        if (!imageBlob) return;
+        // Save the existing particle positions and animation settings.
+        const particles = Array.from(
+            effectLayer?.children || []
+        ).map(particle => {
+            const style = getComputedStyle(particle);
 
-        imageURL = URL.createObjectURL(imageBlob);
+            function position(value, total, fallback) {
+                if (!value || value === "auto") return fallback;
+                return value.includes("%")
+                    ? parseFloat(value) / 100 * total
+                    : parseFloat(value);
+            }
 
-        const image = new Image();
-        image.src = imageURL;
+            return {
+                x: position(
+                    particle.style.left,
+                    card.offsetWidth,
+                    0
+                ),
+                y: position(
+                    particle.style.top || style.top,
+                    card.offsetHeight,
+                    -30
+                ),
+                delay: parseFloat(style.animationDelay) || 0,
+                duration: parseFloat(style.animationDuration) || 2,
+                size: parseFloat(style.fontSize) || 16,
+                symbol: particle.textContent
+            };
+        });
 
-        await image.decode();
+        // Capture the card without the animated effect layer.
+        const baseCanvas = await html2canvas(card, {
+            scale: 3,
+            useCORS: true,
+            backgroundColor: null,
+            logging: false,
 
-        // Create one consistent canvas.
+            onclone: function(clonedDocument) {
+                prepareExportClone(clonedDocument);
+
+                const clonedEffects =
+                    clonedDocument.getElementById("card-effects");
+
+                if (clonedEffects) {
+                    clonedEffects.style.display = "none";
+                }
+            }
+        });
+
+        // Prepare a consistent canvas for every frame.
         const canvas = document.createElement("canvas");
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
+        canvas.width = baseCanvas.width;
+        canvas.height = baseCanvas.height;
 
-        const context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0);
+        const ctx = canvas.getContext("2d");
+        const scale = canvas.width / card.offsetWidth;
 
         // Load GIF worker.
         const response = await fetch(
@@ -845,19 +863,35 @@ async function downloadCard() {
             height: canvas.height
         });
 
-        // Add consistent frames.
-        for (let i = 0; i < 12; i++) {
+        // Render 18 animated frames.
+        for (let i = 0; i < 18; i++) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw the unchanged card.
+            ctx.drawImage(baseCanvas, 0, 0);
+
+            // Draw the selected animated effect.
+            drawAnimatedEffects(
+                ctx,
+                particles,
+                effect,
+                i * 150,
+                scale,
+                canvas.width,
+                canvas.height
+            );
+
             gif.addFrame(canvas, {
-                delay: 180,
+                delay: 150,
                 copy: true
             });
         }
 
-        gif.on("finished", function (blob) {
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
+        gif.on("finished", function(blob) {
+            gifURL = URL.createObjectURL(blob);
 
-            link.href = url;
+            const link = document.createElement("a");
+            link.href = gifURL;
             link.download = "My-Christmas-Card.gif";
 
             document.body.appendChild(link);
@@ -865,23 +899,15 @@ async function downloadCard() {
             link.remove();
 
             setTimeout(() => {
-                URL.revokeObjectURL(url);
-                URL.revokeObjectURL(imageURL);
-
-                if (workerURL) {
-                    URL.revokeObjectURL(workerURL);
-                }
+                URL.revokeObjectURL(gifURL);
+                if (workerURL) URL.revokeObjectURL(workerURL);
             }, 5000);
         });
 
-        gif.on("abort", function () {
-            URL.revokeObjectURL(imageURL);
-
-            if (workerURL) {
-                URL.revokeObjectURL(workerURL);
-            }
-
+        gif.on("abort", function() {
             alert("GIF generation was cancelled.");
+
+            if (workerURL) URL.revokeObjectURL(workerURL);
         });
 
         gif.render();
@@ -891,11 +917,11 @@ async function downloadCard() {
 
         if (imageURL) URL.revokeObjectURL(imageURL);
         if (workerURL) URL.revokeObjectURL(workerURL);
+        if (gifURL) URL.revokeObjectURL(gifURL);
 
         alert("Unable to generate your animated card. Please try again.");
     }
 }
-
 // =====================================
 // SHARE PANEL
 // =====================================
