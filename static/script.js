@@ -31,7 +31,6 @@ const themeDesigns = {
 function applyTheme() {
     const selectedTheme = localStorage.getItem("selectedTheme") || "classic";
     const design = themeDesigns[selectedTheme];
-
     const card = document.getElementById("christmas-card");
 
     if (card && design) {
@@ -48,12 +47,12 @@ function applyTheme() {
 const titleInput = document.getElementById("title-input");
 const cardTitle = document.getElementById("card-title");
 
-if (titleInput) {
+if (titleInput && cardTitle) {
     titleInput.addEventListener("input", function () {
-        cardTitle.textContent =
-            this.value || "Merry Christmas";
+        cardTitle.textContent = this.value || "Merry Christmas";
     });
 }
+
 // Live message preview
 
 const messageInput = document.getElementById("message-input");
@@ -62,85 +61,54 @@ const signatureInput = document.getElementById("signature-input");
 const cardMessage = document.getElementById("card-message");
 const cardSignature = document.getElementById("card-signature");
 
-if (messageInput) {
+if (messageInput && cardMessage) {
     messageInput.addEventListener("input", function () {
         cardMessage.textContent =
             this.value || "Wishing you a season filled with joy and magic!";
     });
 }
 
-if (signatureInput) {
+if (signatureInput && cardSignature) {
     signatureInput.addEventListener("input", function () {
-        cardSignature.textContent =
-            this.value || "With love ❤️";
+        cardSignature.textContent = this.value || "With love ❤️";
     });
 }
-
-// Run when editor opens
-
-applyTheme();
 
 // Font selection
 
 const fontSelect = document.getElementById("font-select");
+const christmasCard = document.getElementById("christmas-card");
 
-if (fontSelect) {
+if (fontSelect && christmasCard) {
     fontSelect.addEventListener("change", function () {
-        const selectedFont = this.value;
-
-        document.getElementById("christmas-card").style.fontFamily =
-            selectedFont;
+        christmasCard.style.fontFamily = this.value;
     });
 }
-// Christmas decoration selection
 
-const decorationSelect = document.getElementById("decoration-select");
-const cardDecorations = document.getElementById("card-decorations");
-
-if (decorationSelect && cardDecorations) {
-
-    decorationSelect.addEventListener("change", function () {
-
-        const decoration = this.value;
-
-        cardDecorations.innerHTML = "";
-
-        if (decoration) {
-
-            const item = document.createElement("span");
-
-            item.textContent = decoration;
-            item.className = "card-decoration";
-
-            cardDecorations.appendChild(item);
-        }
-    });
-}
-// =====================================
-// MULTIPLE CHRISTMAS DECORATIONS
-// =====================================
+// Christmas decorations
 
 const cardDecorations = document.getElementById("card-decorations");
 
 // Add decorations
 
 function addDecoration(decoration) {
-
     if (!cardDecorations) return;
 
     const item = document.createElement("span");
-
     item.textContent = decoration;
     item.className = "card-decoration";
 
     cardDecorations.appendChild(item);
 }
 
-// Clear all decorations
+// Clear decorations
 
 function clearDecorations() {
-
     if (cardDecorations) {
         cardDecorations.innerHTML = "";
     }
 }
+
+// Apply theme when editor opens
+
+applyTheme();
