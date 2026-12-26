@@ -664,7 +664,18 @@ async function generateCardImage() {
             height: card.offsetHeight,
 
             onclone: function (clonedDocument) {
-                prepareExportClone(clonedDocument);
+    prepareExportClone(clonedDocument);
+
+    const effects =
+        clonedDocument.getElementById("card-effects");
+
+    if (effects) {
+        effects.querySelectorAll(".snowflake-effect").forEach(item => {
+            item.style.animation = "none";
+            item.style.opacity = "1";
+            item.style.transform = "none";
+        });
+    }
             }
         });
 
