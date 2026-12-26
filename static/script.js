@@ -116,3 +116,31 @@ if (decorationSelect && cardDecorations) {
         }
     });
 }
+// =====================================
+// MULTIPLE CHRISTMAS DECORATIONS
+// =====================================
+
+const cardDecorations = document.getElementById("card-decorations");
+
+// Add decorations
+
+function addDecoration(decoration) {
+
+    if (!cardDecorations) return;
+
+    const item = document.createElement("span");
+
+    item.textContent = decoration;
+    item.className = "card-decoration";
+
+    cardDecorations.appendChild(item);
+}
+
+// Clear all decorations
+
+function clearDecorations() {
+
+    if (cardDecorations) {
+        cardDecorations.innerHTML = "";
+    }
+}
