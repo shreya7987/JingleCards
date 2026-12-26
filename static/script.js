@@ -382,3 +382,47 @@ function removeSelectedDecoration() {
     selectedDecoration.remove();
     selectedDecoration = null;
 }
+
+// =====================================
+// CARD PREVIEW MODE
+// =====================================
+
+function previewCard() {
+
+    const editorTools = document.getElementById("editor-tools");
+    const previewButton = document.getElementById("preview-button");
+    const editButton = document.getElementById("edit-button");
+
+    if (editorTools) {
+        editorTools.style.display = "none";
+    }
+
+    if (previewButton) {
+        previewButton.hidden = true;
+    }
+
+    if (editButton) {
+        editButton.hidden = false;
+    }
+
+}
+
+function editCard() {
+
+    const editorTools = document.getElementById("editor-tools");
+    const previewButton = document.getElementById("preview-button");
+    const editButton = document.getElementById("edit-button");
+
+    if (editorTools) {
+        editorTools.style.display = "block";
+    }
+
+    if (previewButton) {
+        previewButton.hidden = false;
+    }
+
+    if (editButton) {
+        editButton.hidden = true;
+    }
+
+}
