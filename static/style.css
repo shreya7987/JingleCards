@@ -90,3 +90,176 @@ button:hover {
     color: #f5e6bd;
     opacity: 0.6;
 }
+/* =================================
+   JINGLECARDS - THEMES PAGE
+================================= */
+
+.themes-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #24513e, transparent 55%),
+        linear-gradient(135deg, #071b18, #102d24, #061713);
+    color: #fff;
+    padding: 45px 20px;
+}
+
+.themes-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.theme-subtitle {
+    color: #e7c77b;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.themes-header h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: #f5e6bd;
+    margin-bottom: 15px;
+}
+
+.themes-header p {
+    color: #d3dfd5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.theme-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.theme-card {
+    min-height: 280px;
+    padding: 30px 22px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #ffffff30;
+    background: #ffffff0c;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.35s ease;
+}
+
+.theme-card:hover {
+    transform: translateY(-9px);
+    border-color: #e8c779;
+    box-shadow: 0 15px 35px #0005;
+}
+
+.theme-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.theme-card h2 {
+    color: #f3dfad;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.theme-card p {
+    color: #d0dbd2;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    min-height: 48px;
+}
+
+.theme-card button {
+    padding: 12px 23px;
+    font-size: 13px;
+    border-radius: 30px;
+}
+
+/* Individual theme accents */
+
+.red-theme {
+    background: linear-gradient(145deg, #722d30, #183c30);
+}
+
+.pink-theme {
+    background: linear-gradient(145deg, #753d62, #38283e);
+}
+
+.winter-theme {
+    background: linear-gradient(145deg, #245276, #192e4c);
+}
+
+.gold-theme {
+    background: linear-gradient(145deg, #705426, #352c1c);
+}
+
+.cute-theme {
+    background: linear-gradient(145deg, #80504e, #553b60);
+}
+
+.cozy-theme {
+    background: linear-gradient(145deg, #704832, #30261e);
+}
+
+.midnight-theme {
+    background: linear-gradient(145deg, #35275e, #101d3c);
+}
+
+.minimal-theme {
+    background: linear-gradient(145deg, #77746b, #393b38);
+}
+
+.vintage-theme {
+    background: linear-gradient(145deg, #76513a, #423126);
+}
+
+.candy-theme {
+    background: linear-gradient(145deg, #863d48, #4d2637);
+}
+
+.forest-theme {
+    background: linear-gradient(145deg, #24583b, #152c25);
+}
+
+.aurora-theme {
+    background: linear-gradient(145deg, #315d70, #48305f);
+}
+
+/* Footer */
+
+.themes-footer {
+    text-align: center;
+    margin-top: 55px;
+    color: #d5c69e;
+    font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .theme-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .themes-page {
+        padding: 35px 15px;
+    }
+
+    .theme-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .theme-card {
+        min-height: 250px;
+    }
+}
