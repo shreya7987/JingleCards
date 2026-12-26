@@ -88,7 +88,7 @@ if (fontSelect && christmasCard) {
 // Christmas decorations
 
 const cardDecorations = document.getElementById("card-decorations");
-
+let selectedDecoration = null;
 // Add decorations
 
 function addDecoration(decoration) {
@@ -103,6 +103,23 @@ function addDecoration(decoration) {
     item.style.cursor = "grab";
 
     cardDecorations.appendChild(item);
+    item.addEventListener("click", function () {
+
+    if (selectedDecoration) {
+        selectedDecoration.classList.remove("selected-decoration");
+    }
+
+    selectedDecoration = item;
+    item.classList.add("selected-decoration");
+
+    const sizeSlider = document.getElementById("decoration-size");
+
+    if (sizeSlider) {
+        sizeSlider.value = parseInt(item.style.fontSize) || 35;
+        document.getElementById("decoration-size-value").textContent =
+            sizeSlider.value + "px";
+    }
+});
 
     // Enable mouse and touchscreen dragging
 
@@ -170,6 +187,7 @@ function addDecoration(decoration) {
 function clearDecorations() {
     if (cardDecorations) {
         cardDecorations.innerHTML = "";
+        selectedDecorations = null;
     }
 }
 
@@ -191,4 +209,29 @@ if (backgroundSelect && christmasCard) {
         christmasCard.dataset.background = selectedBackground;
 
     });
+}
+// Decoration resizing
+
+const decorationSize = document.getElementById("decoration-size");
+const decorationSizeValue = document.getElementById("decoration-size-value");
+
+if (decorationSize) {
+    decorationSize.addEventListener("input", function () {
+
+        if (selectedDecoration) {
+            selectedDecoration.style.fontSize = this.value + "px";
+        }
+
+        decorationSizeValue.textContent = this.value + "px";
+    });
+}
+
+// Remove selected decoration
+
+function removeSelectedDecoration() {
+
+    if (selectedDecoration) {
+        selectedDecoration.remove();
+        selectedDecoration = null;
+    }
 }
