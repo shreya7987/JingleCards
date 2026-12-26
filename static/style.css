@@ -563,3 +563,26 @@ button:hover {
 #christmas-card[data-background="minimal"] #card-signature {
     color: #856b49;
 }
+/* =================================
+   ANIMATED CARD EFFECTS LAYER
+================================= */
+
+#card-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+#card-decorations {
+    z-index: 2;
+}
+
+#card-title,
+#card-message,
+#card-signature {
+    position: relative;
+    z-index: 3;
+}
