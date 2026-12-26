@@ -31,7 +31,7 @@ const themeDesigns = {
 };
 
 // =====================================
-// APPLY SELECTED THEME
+// APPLY THEME
 // =====================================
 
 function applyTheme() {
@@ -129,7 +129,6 @@ function saveHistory() {
 // =====================================
 
 function selectDecoration(item) {
-
     if (selectedDecoration) {
         selectedDecoration.classList.remove(
             "selected-decoration"
@@ -159,22 +158,17 @@ function selectDecoration(item) {
 // =====================================
 
 function restoreDecorationEvents() {
-
     if (!cardDecorations || !christmasCard) return;
 
     const items =
         cardDecorations.querySelectorAll(".card-decoration");
 
     items.forEach(function (item) {
-
-        // Prevent duplicate event handlers
         if (boundDecorations.has(item)) return;
 
         boundDecorations.add(item);
 
-        // Select and drag decoration
         item.addEventListener("pointerdown", function (event) {
-
             if (event.button !== 0) return;
 
             event.preventDefault();
@@ -194,16 +188,13 @@ function restoreDecorationEvents() {
 
             item.style.left = startLeft + "px";
             item.style.top = startTop + "px";
-
             item.style.right = "auto";
             item.style.bottom = "auto";
-
             item.style.cursor = "grabbing";
 
             item.setPointerCapture(event.pointerId);
 
             function moveDecoration(e) {
-
                 if (!hasMoved) {
                     saveHistory();
                     hasMoved = true;
@@ -230,7 +221,6 @@ function restoreDecorationEvents() {
             }
 
             function stopDragging() {
-
                 item.style.cursor = "grab";
 
                 item.removeEventListener(
@@ -272,8 +262,7 @@ function restoreDecorationEvents() {
 // =====================================
 
 function addDecoration(decoration) {
-
-    if (!cardDecorations) return;
+    if (!cardDecorations || !christmasCard) return;
 
     saveHistory();
 
@@ -282,9 +271,24 @@ function addDecoration(decoration) {
     item.textContent = decoration;
     item.className = "card-decoration";
 
+    item.style.position = "absolute";
     item.style.fontSize = "35px";
+    item.style.display = "inline-block";
+    item.style.visibility = "visible";
+    item.style.opacity = "1";
+    item.style.pointerEvents = "auto";
     item.style.touchAction = "none";
     item.style.cursor = "grab";
+    item.style.zIndex = "2";
+
+    // Give every new decoration a definite position.
+    const index = cardDecorations.children.length;
+
+    const left = 12 + ((index * 19) % 75);
+    const top = 12 + ((index * 23) % 75);
+
+    item.style.left = left + "%";
+    item.style.top = top + "%";
 
     cardDecorations.appendChild(item);
 
@@ -296,15 +300,12 @@ function addDecoration(decoration) {
 // =====================================
 
 function clearDecorations() {
-
     if (!cardDecorations) return;
-
     if (!cardDecorations.children.length) return;
 
     saveHistory();
 
     cardDecorations.innerHTML = "";
-
     selectedDecoration = null;
 }
 
@@ -313,7 +314,6 @@ function clearDecorations() {
 // =====================================
 
 function undoAction() {
-
     if (!cardDecorations || undoStack.length === 0) return;
 
     redoStack.push(cardDecorations.innerHTML);
@@ -330,7 +330,6 @@ function undoAction() {
 // =====================================
 
 function redoAction() {
-
     if (!cardDecorations || redoStack.length === 0) return;
 
     undoStack.push(cardDecorations.innerHTML);
@@ -343,7 +342,7 @@ function redoAction() {
 }
 
 // =====================================
-// APPLY THEME
+// APPLY SELECTED THEME
 // =====================================
 
 applyTheme();
@@ -359,7 +358,6 @@ const cardEffects =
     document.getElementById("card-effects");
 
 function applyCardEffect(effect) {
-
     if (!cardEffects) return;
 
     cardEffects.innerHTML = "";
@@ -369,30 +367,25 @@ function applyCardEffect(effect) {
     let symbols = [];
 
     if (effect === "snow") {
-
         count = 25;
         className = "snowflake-effect";
         symbols = ["❄", "❅", "❆"];
 
     } else if (effect === "gold") {
-
         count = 20;
         className = "sparkle-effect";
         symbols = ["✨", "✦", "✧"];
 
     } else if (effect === "bokeh") {
-
         count = 14;
         className = "bokeh-effect";
 
     } else if (effect === "gradient") {
-
         count = 7;
         className = "aurora-effect";
     }
 
     for (let i = 0; i < count; i++) {
-
         const particle = document.createElement("span");
 
         particle.className = className;
@@ -404,11 +397,8 @@ function applyCardEffect(effect) {
             Math.random() * 4 + "s";
 
         if (effect === "snow") {
-
             particle.textContent =
-                symbols[
-                    Math.floor(Math.random() * symbols.length)
-                ];
+                symbols[Math.floor(Math.random() * symbols.length)];
 
             particle.style.fontSize =
                 (12 + Math.random() * 15) + "px";
@@ -417,11 +407,8 @@ function applyCardEffect(effect) {
                 (4 + Math.random() * 5) + "s";
 
         } else if (effect === "gold") {
-
             particle.textContent =
-                symbols[
-                    Math.floor(Math.random() * symbols.length)
-                ];
+                symbols[Math.floor(Math.random() * symbols.length)];
 
             particle.style.top =
                 Math.random() * 90 + "%";
@@ -430,7 +417,6 @@ function applyCardEffect(effect) {
             effect === "bokeh" ||
             effect === "gradient"
         ) {
-
             particle.style.top =
                 Math.random() * 90 + "%";
 
@@ -461,23 +447,23 @@ const decorationSizeValue =
 let resizeBefore = null;
 
 if (decorationSize) {
-
     decorationSize.addEventListener("pointerdown", function () {
-
-        if (selectedDecoration) {
+        if (selectedDecoration && cardDecorations) {
             resizeBefore = cardDecorations.innerHTML;
         }
     });
 
     decorationSize.addEventListener("keydown", function () {
-
-        if (selectedDecoration && resizeBefore === null) {
+        if (
+            selectedDecoration &&
+            cardDecorations &&
+            resizeBefore === null
+        ) {
             resizeBefore = cardDecorations.innerHTML;
         }
     });
 
     decorationSize.addEventListener("input", function () {
-
         if (selectedDecoration) {
             selectedDecoration.style.fontSize =
                 this.value + "px";
@@ -490,11 +476,10 @@ if (decorationSize) {
     });
 
     decorationSize.addEventListener("change", function () {
-
         if (
             selectedDecoration &&
             resizeBefore !== null &&
-            resizeBefore !== cardDecorations.innerHTML
+            cardDecorations.innerHTML !== resizeBefore
         ) {
             undoStack.push(resizeBefore);
 
@@ -514,7 +499,6 @@ if (decorationSize) {
 // =====================================
 
 function removeSelectedDecoration() {
-
     if (!selectedDecoration) return;
 
     saveHistory();
@@ -525,32 +509,27 @@ function removeSelectedDecoration() {
 }
 
 // =====================================
-// CARD PREVIEW MODE
+// PREVIEW MODE
 // =====================================
 
 function previewCard() {
-
     const editorTools = document.getElementById("editor-tools");
     const previewButton = document.getElementById("preview-button");
     const editButton = document.getElementById("edit-button");
 
-    if (editorTools) {
-        editorTools.style.display = "none";
-    }
+    if (editorTools) editorTools.style.display = "none";
+    if (previewButton) previewButton.hidden = true;
+    if (editButton) editButton.hidden = false;
 
-    if (previewButton) {
-        previewButton.hidden = true;
-    }
-
-    if (editButton) {
-        editButton.hidden = false;
-    }
-
-    // Disable interaction with every decoration
     if (cardDecorations) {
-        cardDecorations.querySelectorAll(".card-decoration").forEach(item => {
-            item.style.setProperty("pointer-events", "none", "important");
-        });
+        cardDecorations.querySelectorAll(".card-decoration")
+            .forEach(item => {
+                item.style.setProperty(
+                    "pointer-events",
+                    "none",
+                    "important"
+                );
+            });
     }
 
     if (christmasCard) {
@@ -558,46 +537,103 @@ function previewCard() {
     }
 }
 
+// =====================================
+// EDIT MODE
+// =====================================
 
 function editCard() {
-
     const editorTools = document.getElementById("editor-tools");
     const previewButton = document.getElementById("preview-button");
     const editButton = document.getElementById("edit-button");
 
-    if (editorTools) {
-        editorTools.style.display = "block";
-    }
+    if (editorTools) editorTools.style.display = "block";
+    if (previewButton) previewButton.hidden = false;
+    if (editButton) editButton.hidden = true;
 
-    if (previewButton) {
-        previewButton.hidden = false;
-    }
-
-    if (editButton) {
-        editButton.hidden = true;
-    }
-
-    // Restore decoration interaction
     if (cardDecorations) {
-        cardDecorations.querySelectorAll(".card-decoration").forEach(item => {
-            item.style.removeProperty("pointer-events");
-        });
+        cardDecorations.querySelectorAll(".card-decoration")
+            .forEach(item => {
+                item.style.removeProperty("pointer-events");
+            });
     }
 
     if (christmasCard) {
         christmasCard.style.pointerEvents = "auto";
     }
 }
-// =====================================
-// JINGLECARDS - DOWNLOAD AND SHARE
-// =====================================
 
 // =====================================
-// IMPROVED CARD IMAGE GENERATION
+// EXPORT HELPERS
+// =====================================
+
+// Make a safe visual clone for image capture.
+
+function prepareExportClone(clonedDocument) {
+    const clonedCard =
+        clonedDocument.getElementById("christmas-card");
+
+    if (!clonedCard) return;
+
+    clonedCard.style.overflow = "hidden";
+
+    clonedCard.style.position = "relative";
+
+    const decorationLayer =
+        clonedCard.querySelector("#card-decorations");
+
+    if (decorationLayer) {
+        decorationLayer.style.position = "absolute";
+        decorationLayer.style.inset = "0";
+        decorationLayer.style.width = "100%";
+        decorationLayer.style.height = "100%";
+        decorationLayer.style.zIndex = "2";
+        decorationLayer.style.display = "block";
+        decorationLayer.style.visibility = "visible";
+        decorationLayer.style.opacity = "1";
+        decorationLayer.style.pointerEvents = "none";
+    }
+
+    const decorations =
+        clonedCard.querySelectorAll(".card-decoration");
+
+    decorations.forEach(function (item) {
+        item.classList.remove("selected-decoration");
+
+        item.style.position = "absolute";
+        item.style.display = "inline-block";
+        item.style.visibility = "visible";
+        item.style.opacity = "1";
+        item.style.pointerEvents = "none";
+        item.style.animation = "none";
+        item.style.outline = "none";
+        item.style.zIndex = "2";
+
+        if (!item.style.left) {
+            item.style.left = "50%";
+        }
+
+        if (!item.style.top) {
+            item.style.top = "50%";
+        }
+    });
+
+    const effectLayer =
+        clonedCard.querySelector("#card-effects");
+
+    if (effectLayer) {
+        effectLayer.style.position = "absolute";
+        effectLayer.style.inset = "0";
+        effectLayer.style.zIndex = "1";
+        effectLayer.style.display = "block";
+        effectLayer.style.visibility = "visible";
+    }
+}
+
+// =====================================
+// GENERATE PNG IMAGE
 // =====================================
 
 async function generateCardImage() {
-
     const card = document.getElementById("christmas-card");
 
     if (!card) {
@@ -611,66 +647,16 @@ async function generateCardImage() {
     }
 
     try {
-
         const canvas = await html2canvas(card, {
-
             scale: 3,
-
             useCORS: true,
-
             backgroundColor: null,
-
             logging: false,
-
             width: card.offsetWidth,
-
             height: card.offsetHeight,
 
             onclone: function (clonedDocument) {
-
-                const clonedCard =
-                    clonedDocument.getElementById("christmas-card");
-
-                if (!clonedCard) return;
-
-                // Preserve all card layers
-                clonedCard.style.overflow = "hidden";
-
-                const decorations =
-                    clonedCard.querySelectorAll(".card-decoration");
-
-                decorations.forEach(item => {
-
-                    item.style.pointerEvents = "none";
-
-                    item.style.animation = "none";
-
-                    item.style.outline = "none";
-
-                    item.style.filter =
-                        "drop-shadow(0 3px 5px #0005)";
-                });
-
-                // Freeze visual effects for capture
-                const effects =
-                    clonedCard.querySelectorAll(
-                        ".snowflake-effect, .sparkle-effect, .bokeh-effect, .aurora-effect"
-                    );
-
-                effects.forEach(item => {
-
-                    item.style.animationPlayState = "paused";
-
-                    item.style.opacity = "1";
-                });
-
-                // Hide editor selection styling
-                const selected =
-                    clonedCard.querySelector(".selected-decoration");
-
-                if (selected) {
-                    selected.classList.remove("selected-decoration");
-                }
+                prepareExportClone(clonedDocument);
             }
         });
 
@@ -679,8 +665,7 @@ async function generateCardImage() {
         });
 
     } catch (error) {
-
-        console.error("Card export error:", error);
+        console.error("PNG export error:", error);
 
         alert("Unable to generate your Christmas card.");
 
@@ -688,17 +673,43 @@ async function generateCardImage() {
     }
 }
 
-// Download card image
+// =====================================
+// DOWNLOAD PNG
+// =====================================
+
+async function downloadPNG() {
+    const blob = await generateCardImage();
+
+    if (!blob) return;
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "My-Christmas-Card.png";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 3000);
+}
 
 // =====================================
-// ANIMATED GIF DOWNLOAD
+// DOWNLOAD ANIMATED GIF
 // =====================================
 
 async function downloadCard() {
     const card = document.getElementById("christmas-card");
 
-    if (!card || typeof GIF === "undefined" ||
-        typeof html2canvas === "undefined") {
+    if (
+        !card ||
+        typeof GIF === "undefined" ||
+        typeof html2canvas === "undefined"
+    ) {
         alert("Required export libraries are not available.");
         return;
     }
@@ -715,6 +726,7 @@ async function downloadCard() {
         }
 
         const workerCode = await response.text();
+
         const workerBlob = new Blob(
             [workerCode],
             { type: "application/javascript" }
@@ -722,11 +734,11 @@ async function downloadCard() {
 
         workerURL = URL.createObjectURL(workerBlob);
 
-        const totalFrames = 20;
-        const frameDelay = 150;
+        const totalFrames = 12;
+        const frameDelay = 180;
+
         const frameCanvases = [];
 
-        // Capture each frame with consistent dimensions
         for (let i = 0; i < totalFrames; i++) {
             const elapsed = (i * frameDelay) / 1000;
 
@@ -739,16 +751,14 @@ async function downloadCard() {
                 height: card.offsetHeight,
 
                 onclone: function (clonedDocument) {
+                    prepareExportClone(clonedDocument);
+
                     const clonedCard =
                         clonedDocument.getElementById("christmas-card");
 
                     if (!clonedCard) return;
 
-                    clonedCard.style.width = card.offsetWidth + "px";
-                    clonedCard.style.height = card.offsetHeight + "px";
-                    clonedCard.style.overflow = "hidden";
-
-                    // Preserve decoration layer
+                    // Keep the decoration layer visible.
                     const decorationLayer =
                         clonedCard.querySelector("#card-decorations");
 
@@ -756,30 +766,25 @@ async function downloadCard() {
                         decorationLayer.style.zIndex = "2";
                     }
 
-                    clonedCard.querySelectorAll(".card-decoration")
-                        .forEach(item => {
-                            item.style.pointerEvents = "none";
-                            item.classList.remove("selected-decoration");
-                        });
-
-                    // Preserve and advance animated effects
+                    // Advance animated effects for each frame.
                     const effectLayer =
                         clonedCard.querySelector("#card-effects");
 
                     if (effectLayer) {
-                        effectLayer.style.zIndex = "1";
+                        effectLayer.querySelectorAll("*")
+                            .forEach(item => {
+                                const styles =
+                                    clonedDocument.defaultView
+                                        .getComputedStyle(item);
 
-                        effectLayer.querySelectorAll("*").forEach(item => {
-                            const styles =
-                                clonedDocument.defaultView.getComputedStyle(item);
+                                const originalDelay =
+                                    parseFloat(styles.animationDelay) || 0;
 
-                            const originalDelay =
-                                parseFloat(styles.animationDelay) || 0;
+                                item.style.animationPlayState = "running";
 
-                            item.style.animationPlayState = "running";
-                            item.style.animationDelay =
-                                (originalDelay - elapsed) + "s";
-                        });
+                                item.style.animationDelay =
+                                    (originalDelay - elapsed) + "s";
+                            });
                     }
                 }
             });
@@ -791,7 +796,6 @@ async function downloadCard() {
             );
         }
 
-        // Use the exact captured dimensions
         const firstFrame = frameCanvases[0];
 
         const gif = new GIF({
@@ -809,8 +813,9 @@ async function downloadCard() {
             });
         });
 
-        gif.on("finished", blob => {
+        gif.on("finished", function (blob) {
             const url = URL.createObjectURL(blob);
+
             const link = document.createElement("a");
 
             link.href = url;
@@ -822,12 +827,18 @@ async function downloadCard() {
 
             setTimeout(() => {
                 URL.revokeObjectURL(url);
-                URL.revokeObjectURL(workerURL);
+
+                if (workerURL) {
+                    URL.revokeObjectURL(workerURL);
+                }
             }, 5000);
         });
 
-        gif.on("abort", () => {
-            URL.revokeObjectURL(workerURL);
+        gif.on("abort", function () {
+            if (workerURL) {
+                URL.revokeObjectURL(workerURL);
+            }
+
             alert("GIF generation was cancelled.");
         });
 
@@ -844,11 +855,11 @@ async function downloadCard() {
     }
 }
 
-            
-// Open share panel
+// =====================================
+// SHARE PANEL
+// =====================================
 
 function shareCard() {
-
     const panel = document.getElementById("share-panel");
 
     if (panel) {
@@ -856,11 +867,7 @@ function shareCard() {
     }
 }
 
-
-// Close share panel
-
 function closeSharePanel() {
-
     const panel = document.getElementById("share-panel");
 
     if (panel) {
@@ -868,12 +875,12 @@ function closeSharePanel() {
     }
 }
 
-
-// WhatsApp sharing
+// =====================================
+// WHATSAPP SHARING
+// =====================================
 
 async function shareWhatsApp() {
-
-    await downloadCard();
+    await downloadPNG();
 
     const message = encodeURIComponent(
         "🎄 Merry Christmas! Here's a Christmas card I created with JingleCards!"
@@ -885,31 +892,31 @@ async function shareWhatsApp() {
     );
 }
 
-
-// Email sharing
+// =====================================
+// EMAIL SHARING
+// =====================================
 
 async function shareEmail() {
-
-    await downloadCard();
+    await downloadPNG();
 
     const subject = encodeURIComponent(
         "My Christmas Greeting Card 🎄"
     );
 
     const body = encodeURIComponent(
-        "Merry Christmas!\n\nI created this special Christmas card with JingleCards.\n\nPlease find the downloaded card image attached."
+        "Merry Christmas!\n\nI created this special Christmas card with JingleCards.\n\nPlease attach the downloaded card image."
     );
 
     window.location.href =
         "mailto:?subject=" + subject + "&body=" + body;
 }
 
-
-// Telegram sharing
+// =====================================
+// TELEGRAM SHARING
+// =====================================
 
 async function shareTelegram() {
-
-    await downloadCard();
+    await downloadPNG();
 
     const message = encodeURIComponent(
         "🎄 Merry Christmas! Check out my Christmas card created with JingleCards!"
@@ -921,11 +928,11 @@ async function shareTelegram() {
     );
 }
 
-
-// More sharing options
+// =====================================
+// MORE SHARING OPTIONS
+// =====================================
 
 async function shareMore() {
-
     const blob = await generateCardImage();
 
     if (!blob) return;
@@ -941,9 +948,7 @@ async function shareMore() {
         navigator.canShare &&
         navigator.canShare({ files: [file] })
     ) {
-
         try {
-
             await navigator.share({
                 title: "My Christmas Card",
                 text: "Merry Christmas! 🎄",
@@ -951,18 +956,20 @@ async function shareMore() {
             });
 
         } catch (error) {
-
             if (error.name !== "AbortError") {
                 console.error("Sharing failed:", error);
-                alert("Sharing was unsuccessful. Please download your card instead.");
-            }
 
+                alert(
+                    "Sharing was unsuccessful. Please download your card instead."
+                );
+            }
         }
 
     } else {
+        alert(
+            "Direct image sharing is not supported here. Your card will be downloaded instead."
+        );
 
-        alert("Direct image sharing is not supported here. Your card will be downloaded instead.");
-
-        await downloadCard();
+        await downloadPNG();
     }
 }
