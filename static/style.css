@@ -493,22 +493,7 @@ button:hover {
     bottom: 12%;
     right: 18%;
 }
-// =====================================
-// CARD BACKGROUND SELECTION
-// =====================================
 
-const backgroundSelect = document.getElementById("background-select");
-
-if (backgroundSelect && christmasCard) {
-
-    backgroundSelect.addEventListener("change", function () {
-
-        const selectedBackground = this.value;
-
-        christmasCard.dataset.background = selectedBackground;
-
-    });
-}
  .card-decoration {
     pointer-events: auto;
     user-select: none;
@@ -525,4 +510,56 @@ if (backgroundSelect && christmasCard) {
     outline-offset: 5px;
     border-radius: 8px;
     filter: drop-shadow(0 0 8px gold);
+}
+/* =================================
+   JINGLECARDS - CARD BACKGROUNDS
+================================= */
+
+#christmas-card[data-background="default"] {
+    background:
+        radial-gradient(circle at top, #34714d, transparent 65%),
+        linear-gradient(145deg, #174b34, #08271d) !important;
+}
+
+#christmas-card[data-background="snow"] {
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff55 2px, transparent 3px),
+        radial-gradient(circle at 80% 70%, #ffffff55 2px, transparent 3px),
+        linear-gradient(145deg, #b8dff5, #456f9c) !important;
+}
+
+#christmas-card[data-background="gold"] {
+    background:
+        radial-gradient(circle at 20% 30%, #ffe8a6 2px, transparent 4px),
+        radial-gradient(circle at 80% 65%, #ffe8a6 2px, transparent 4px),
+        linear-gradient(145deg, #806329, #35270e) !important;
+}
+
+#christmas-card[data-background="bokeh"] {
+    background:
+        radial-gradient(circle at 20% 25%, #f9d98288 8px, transparent 20px),
+        radial-gradient(circle at 75% 65%, #e9a6b888 12px, transparent 25px),
+        linear-gradient(145deg, #182c50, #351d43) !important;
+}
+
+#christmas-card[data-background="gradient"] {
+    background:
+        linear-gradient(135deg, #a83245, #276343, #163b52) !important;
+}
+
+#christmas-card[data-background="minimal"] {
+    background:
+        linear-gradient(145deg, #f5eee0, #ded3bf) !important;
+}
+
+#christmas-card[data-background="minimal"] #card-title {
+    color: #745d42;
+}
+
+#christmas-card[data-background="minimal"] #card-message {
+    color: #493e35;
+}
+
+#christmas-card[data-background="minimal"] #card-signature {
+    color: #856b49;
 }
