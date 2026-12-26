@@ -92,13 +92,77 @@ const cardDecorations = document.getElementById("card-decorations");
 // Add decorations
 
 function addDecoration(decoration) {
+
     if (!cardDecorations) return;
 
     const item = document.createElement("span");
+
     item.textContent = decoration;
     item.className = "card-decoration";
+    item.style.touchAction = "none";
+    item.style.cursor = "grab";
 
     cardDecorations.appendChild(item);
+
+    // Enable mouse and touchscreen dragging
+
+    item.addEventListener("pointerdown", function (event) {
+
+        event.preventDefault();
+
+        const card = document.getElementById("christmas-card");
+        const rect = card.getBoundingClientRect();
+
+        const startX = event.clientX;
+        const startY = event.clientY;
+
+        const startLeft = item.offsetLeft;
+        const startTop = item.offsetTop;
+
+        item.style.left = startLeft + "px";
+        item.style.top = startTop + "px";
+        item.style.right = "auto";
+        item.style.bottom = "auto";
+
+        item.style.cursor = "grabbing";
+
+        item.setPointerCapture(event.pointerId);
+
+        function moveDecoration(e) {
+
+            const newLeft = Math.max(
+                0,
+                Math.min(
+                    rect.width - item.offsetWidth,
+                    startLeft + e.clientX - startX
+                )
+            );
+
+            const newTop = Math.max(
+                0,
+                Math.min(
+                    rect.height - item.offsetHeight,
+                    startTop + e.clientY - startY
+                )
+            );
+
+            item.style.left = newLeft + "px";
+            item.style.top = newTop + "px";
+        }
+
+        function stopDragging() {
+            item.style.cursor = "grab";
+
+            item.removeEventListener("pointermove", moveDecoration);
+            item.removeEventListener("pointerup", stopDragging);
+            item.removeEventListener("pointercancel", stopDragging);
+        }
+
+        item.addEventListener("pointermove", moveDecoration);
+        item.addEventListener("pointerup", stopDragging);
+        item.addEventListener("pointercancel", stopDragging);
+
+    });
 }
 
 // Clear decorations
