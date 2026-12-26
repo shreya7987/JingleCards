@@ -680,7 +680,84 @@ async function generateCardImage() {
         return null;
     }
 }
+function drawAnimatedEffects(ctx, particles, effect, elapsed, scale, width, height) {
+    ctx.save();
 
+    // Keep effects inside the card.
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    ctx.clip();
+
+    particles.forEach(p => {
+        const phase = ((elapsed / 1000 - p.delay) % p.duration + p.duration) % p.duration;
+        let progress = phase / p.duration;
+
+        const x = p.x * scale;
+        const y = p.y * scale;
+
+        if (effect === "snow") {
+            const travel = progress * (height + 60 * scale);
+            const opacity = progress < 0.15
+                ? progress / 0.15 * 0.9
+                : 0.9 * (1 - (progress - 0.15) / 0.85);
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, opacity);
+            ctx.translate(x, -30 * scale + travel);
+            ctx.rotate(progress * Math.PI * 2);
+            ctx.fillStyle = "white";
+            ctx.font = `${p.size * scale}px Georgia`;
+            ctx.fillText(p.symbol, 0, 0);
+            ctx.restore();
+        }
+
+        if (effect === "gold") {
+            const opacity = 0.15 + 0.85 * (1 - Math.cos(progress * Math.PI * 2)) / 2;
+            const size = p.size * scale * (0.5 + 0.9 * (1 - Math.cos(progress * Math.PI * 2)) / 2);
+
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = "#ffe69a";
+            ctx.shadowColor = "#ffe69a";
+            ctx.shadowBlur = 12 * scale;
+            ctx.font = `${size}px Georgia`;
+            ctx.fillText(p.symbol, x, y);
+            ctx.restore();
+        }
+
+        if (effect === "bokeh") {
+            const alternate = (1 - Math.cos(progress * Math.PI * 2)) / 2;
+            const radius = 13 * scale / 2 * (0.6 + alternate * 0.9);
+
+            ctx.save();
+            ctx.globalAlpha = 0.2 + alternate * 0.7;
+            ctx.fillStyle = "#fff1b8";
+            ctx.shadowColor = "#ffe9a0";
+            ctx.shadowBlur = 15 * scale;
+            ctx.beginPath();
+            ctx.arc(x + 6.5 * scale, y + 6.5 * scale, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        if (effect === "gradient") {
+            const alternate = (1 - Math.cos(progress * Math.PI * 2)) / 2;
+
+            ctx.save();
+            ctx.globalAlpha = 0.1 + alternate * 0.7;
+            ctx.fillStyle = "#d9f5ff";
+            ctx.shadowColor = "#b9eaff";
+            ctx.shadowBlur = 15 * scale;
+            ctx.translate(x + (alternate * 40 - 20) * scale, y);
+            ctx.beginPath();
+            ctx.ellipse(45 * scale, 1.5 * scale, 45 * scale, 1.5 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+    });
+
+    ctx.restore();
+}
 // =====================================
 // DOWNLOAD PNG
 // =====================================
