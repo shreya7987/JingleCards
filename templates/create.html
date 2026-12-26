@@ -60,16 +60,27 @@
 
         <label for="decoration-select">Add Christmas decorations</label>
 
-<select id="decoration-select">
-    <option value="">No decoration</option>
-    <option value="🎄">Christmas Tree 🎄</option>
-    <option value="⭐">Golden Stars ⭐</option>
-    <option value="❄️">Snowflakes ❄️</option>
-    <option value="🎀">Festive Ribbons 🎀</option>
-    <option value="🎁">Christmas Gifts 🎁</option>
-    <option value="🔔">Christmas Bells 🔔</option>
-    <option value="✨">Sparkling Lights ✨</option>
-</select>
+<div class="decoration-options">
+
+    <button type="button" onclick="addDecoration('🎄')">🎄 Tree</button>
+
+    <button type="button" onclick="addDecoration('⭐')">⭐ Stars</button>
+
+    <button type="button" onclick="addDecoration('❄️')">❄️ Snow</button>
+
+    <button type="button" onclick="addDecoration('🎀')">🎀 Ribbon</button>
+
+    <button type="button" onclick="addDecoration('🎁')">🎁 Gift</button>
+
+    <button type="button" onclick="addDecoration('🔔')">🔔 Bells</button>
+
+    <button type="button" onclick="addDecoration('✨')">✨ Lights</button>
+
+</div>
+
+<button type="button" onclick="clearDecorations()">
+    Clear Decorations
+</button>
 
 <div id="decoration-preview"></div>
 
