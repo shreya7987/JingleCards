@@ -592,7 +592,9 @@ function editCard() {
 // JINGLECARDS - DOWNLOAD AND SHARE
 // =====================================
 
-// Generate Christmas card image
+// =====================================
+// IMPROVED CARD IMAGE GENERATION
+// =====================================
 
 async function generateCardImage() {
 
@@ -604,15 +606,72 @@ async function generateCardImage() {
     }
 
     if (typeof html2canvas === "undefined") {
-        alert("Image library is not loaded. Please refresh the page.");
+        alert("Image library is not loaded. Please refresh.");
         return null;
     }
 
     try {
+
         const canvas = await html2canvas(card, {
-            scale: 2,
+
+            scale: 3,
+
             useCORS: true,
-            backgroundColor: null
+
+            backgroundColor: null,
+
+            logging: false,
+
+            width: card.offsetWidth,
+
+            height: card.offsetHeight,
+
+            onclone: function (clonedDocument) {
+
+                const clonedCard =
+                    clonedDocument.getElementById("christmas-card");
+
+                if (!clonedCard) return;
+
+                // Preserve all card layers
+                clonedCard.style.overflow = "hidden";
+
+                const decorations =
+                    clonedCard.querySelectorAll(".card-decoration");
+
+                decorations.forEach(item => {
+
+                    item.style.pointerEvents = "none";
+
+                    item.style.animation = "none";
+
+                    item.style.outline = "none";
+
+                    item.style.filter =
+                        "drop-shadow(0 3px 5px #0005)";
+                });
+
+                // Freeze visual effects for capture
+                const effects =
+                    clonedCard.querySelectorAll(
+                        ".snowflake-effect, .sparkle-effect, .bokeh-effect, .aurora-effect"
+                    );
+
+                effects.forEach(item => {
+
+                    item.style.animationPlayState = "paused";
+
+                    item.style.opacity = "1";
+                });
+
+                // Hide editor selection styling
+                const selected =
+                    clonedCard.querySelector(".selected-decoration");
+
+                if (selected) {
+                    selected.classList.remove("selected-decoration");
+                }
+            }
         });
 
         return await new Promise(resolve => {
@@ -620,12 +679,14 @@ async function generateCardImage() {
         });
 
     } catch (error) {
-        console.error("Card image error:", error);
-        alert("Unable to create your card image.");
+
+        console.error("Card export error:", error);
+
+        alert("Unable to generate your Christmas card.");
+
         return null;
     }
 }
-
 
 // Download card image
 
