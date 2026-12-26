@@ -690,27 +690,94 @@ async function generateCardImage() {
 
 // Download card image
 
+// =====================================
+// ANIMATED GIF DOWNLOAD
+// =====================================
+
 async function downloadCard() {
+    const card = document.getElementById("christmas-card");
 
-    const blob = await generateCardImage();
+    if (!card || typeof GIF === "undefined") {
+        alert("GIF library is not available. Please refresh.");
+        return;
+    }
 
-    if (!blob) return;
+    try {
+        const workerResponse = await fetch(
+            "https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js"
+        );
 
-    const imageURL = URL.createObjectURL(blob);
+        if (!workerResponse.ok) {
+            throw new Error("Could not load GIF worker.");
+        }
 
-    const link = document.createElement("a");
+        const workerCode = await workerResponse.text();
 
-    link.href = imageURL;
-    link.download = "My-Christmas-Card.png";
+        const workerBlob = new Blob(
+            [workerCode],
+            { type: "application/javascript" }
+        );
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+        const workerURL = URL.createObjectURL(workerBlob);
 
-    setTimeout(() => URL.revokeObjectURL(imageURL), 1000);
+        const gif = new GIF({
+            workers: 2,
+            quality: 10,
+            workerScript: workerURL,
+            width: card.offsetWidth,
+            height: card.offsetHeight
+        });
+
+        const totalFrames = 12;
+        const frameDelay = 150;
+
+        for (let i = 0; i < totalFrames; i++) {
+            const canvas = await html2canvas(card, {
+                scale: 1,
+                useCORS: true,
+                backgroundColor: null,
+                logging: false
+            });
+
+            gif.addFrame(canvas, {
+                delay: frameDelay,
+                copy: true
+            });
+
+            await new Promise(resolve =>
+                setTimeout(resolve, frameDelay)
+            );
+        }
+
+        gif.on("finished", blob => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "My-Christmas-Card.gif";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+                URL.revokeObjectURL(workerURL);
+            }, 5000);
+        });
+
+        gif.on("abort", () => {
+            URL.revokeObjectURL(workerURL);
+            alert("GIF generation was cancelled.");
+        });
+
+        gif.render();
+
+    } catch (error) {
+        console.error("GIF generation error:", error);
+        alert("Unable to create the animated card. Please try again.");
+    }
 }
-
-
 // Open share panel
 
 function shareCard() {
