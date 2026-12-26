@@ -550,6 +550,9 @@ function previewCard() {
     if (editButton) {
         editButton.hidden = false;
     }
+    if (christmasCard) {
+    christmasCard.style.pointerEvents = "none";
+    }
 }
 
 // =====================================
@@ -577,5 +580,8 @@ function editCard() {
 
     if (editButton) {
         editButton.hidden = true;
+    }
+    if (christmasCard) {
+    christmasCard.style.pointerEvents = "auto";
     }
 }
