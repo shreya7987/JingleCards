@@ -43,6 +43,17 @@ function applyTheme() {
     }
 }
 
+// Live title preview
+
+const titleInput = document.getElementById("title-input");
+const cardTitle = document.getElementById("card-title");
+
+if (titleInput) {
+    titleInput.addEventListener("input", function () {
+        cardTitle.textContent =
+            this.value || "Merry Christmas";
+    });
+}
 // Live message preview
 
 const messageInput = document.getElementById("message-input");
