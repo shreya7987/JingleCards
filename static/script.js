@@ -95,20 +95,24 @@ if (fontSelect) {
 // Christmas decoration selection
 
 const decorationSelect = document.getElementById("decoration-select");
-const decorationPreview = document.getElementById("decoration-preview");
+const cardDecorations = document.getElementById("card-decorations");
 
-if (decorationSelect && decorationPreview) {
+if (decorationSelect && cardDecorations) {
+
     decorationSelect.addEventListener("change", function () {
 
         const decoration = this.value;
 
+        cardDecorations.innerHTML = "";
+
         if (decoration) {
+
             const item = document.createElement("span");
 
             item.textContent = decoration;
             item.className = "card-decoration";
 
-            decorationPreview.appendChild(item);
+            cardDecorations.appendChild(item);
         }
     });
 }
