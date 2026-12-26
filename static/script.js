@@ -42,7 +42,7 @@ function applyTheme() {
     }
 }
 
-// Live title preview
+// Live text preview
 
 const titleInput = document.getElementById("title-input");
 const cardTitle = document.getElementById("card-title");
@@ -52,8 +52,6 @@ if (titleInput && cardTitle) {
         cardTitle.textContent = this.value || "Merry Christmas";
     });
 }
-
-// Live message preview
 
 const messageInput = document.getElementById("message-input");
 const signatureInput = document.getElementById("signature-input");
@@ -85,139 +83,178 @@ if (fontSelect && christmasCard) {
     });
 }
 
-// Christmas decorations
+// =====================================
+// DECORATIONS AND HISTORY
+// =====================================
 
 const cardDecorations = document.getElementById("card-decorations");
-let selectedDecoration = null;
-// Undo and Redo history
 
+let selectedDecoration = null;
 let undoStack = [];
 let redoStack = [];
 
 function saveHistory() {
+    if (!cardDecorations) return;
+
     undoStack.push(cardDecorations.innerHTML);
+
+    if (undoStack.length > 50) {
+        undoStack.shift();
+    }
+
     redoStack = [];
 }
 
-function undoAction() {
-    if (undoStack.length === 0) return;
+// Reattach functionality after history restoration
 
-    redoStack.push(cardDecorations.innerHTML);
+function restoreDecorationEvents() {
 
-    cardDecorations.innerHTML = undoStack.pop();
+    if (!cardDecorations) return;
 
-    selectedDecoration = null;
+    const items = cardDecorations.querySelectorAll(".card-decoration");
+
+    items.forEach(function (item) {
+
+        item.addEventListener("click", function () {
+
+            if (selectedDecoration) {
+                selectedDecoration.classList.remove("selected-decoration");
+            }
+
+            selectedDecoration = item;
+            item.classList.add("selected-decoration");
+
+            const slider = document.getElementById("decoration-size");
+            const value = document.getElementById("decoration-size-value");
+
+            if (slider && value) {
+                slider.value = parseInt(item.style.fontSize) || 35;
+                value.textContent = slider.value + "px";
+            }
+        });
+
+        item.addEventListener("pointerdown", function (event) {
+
+            event.preventDefault();
+
+            const rect = christmasCard.getBoundingClientRect();
+
+            saveHistory();
+
+            const startX = event.clientX;
+            const startY = event.clientY;
+
+            const startLeft = item.offsetLeft;
+            const startTop = item.offsetTop;
+
+            item.style.left = startLeft + "px";
+            item.style.top = startTop + "px";
+            item.style.right = "auto";
+            item.style.bottom = "auto";
+
+            item.style.cursor = "grabbing";
+
+            item.setPointerCapture(event.pointerId);
+
+            function moveDecoration(e) {
+
+                const newLeft = Math.max(
+                    0,
+                    Math.min(
+                        rect.width - item.offsetWidth,
+                        startLeft + e.clientX - startX
+                    )
+                );
+
+                const newTop = Math.max(
+                    0,
+                    Math.min(
+                        rect.height - item.offsetHeight,
+                        startTop + e.clientY - startY
+                    )
+                );
+
+                item.style.left = newLeft + "px";
+                item.style.top = newTop + "px";
+            }
+
+            function stopDragging() {
+
+                item.style.cursor = "grab";
+
+                item.removeEventListener("pointermove", moveDecoration);
+                item.removeEventListener("pointerup", stopDragging);
+                item.removeEventListener("pointercancel", stopDragging);
+            }
+
+            item.addEventListener("pointermove", moveDecoration);
+            item.addEventListener("pointerup", stopDragging);
+            item.addEventListener("pointercancel", stopDragging);
+        });
+    });
 }
 
-function redoAction() {
-    if (redoStack.length === 0) return;
-
-    undoStack.push(cardDecorations.innerHTML);
-
-    cardDecorations.innerHTML = redoStack.pop();
-
-    selectedDecoration = null;
-}
 // Add decorations
 
 function addDecoration(decoration) {
 
     if (!cardDecorations) return;
 
+    saveHistory();
+
     const item = document.createElement("span");
 
     item.textContent = decoration;
     item.className = "card-decoration";
+    item.style.fontSize = "35px";
     item.style.touchAction = "none";
     item.style.cursor = "grab";
 
     cardDecorations.appendChild(item);
-    item.addEventListener("click", function () {
 
-    if (selectedDecoration) {
-        selectedDecoration.classList.remove("selected-decoration");
-    }
-
-    selectedDecoration = item;
-    item.classList.add("selected-decoration");
-
-    const sizeSlider = document.getElementById("decoration-size");
-
-    if (sizeSlider) {
-        sizeSlider.value = parseInt(item.style.fontSize) || 35;
-        document.getElementById("decoration-size-value").textContent =
-            sizeSlider.value + "px";
-    }
-});
-
-    // Enable mouse and touchscreen dragging
-
-    item.addEventListener("pointerdown", function (event) {
-
-        event.preventDefault();
-
-        const card = document.getElementById("christmas-card");
-        const rect = card.getBoundingClientRect();
-
-        const startX = event.clientX;
-        const startY = event.clientY;
-
-        const startLeft = item.offsetLeft;
-        const startTop = item.offsetTop;
-
-        item.style.left = startLeft + "px";
-        item.style.top = startTop + "px";
-        item.style.right = "auto";
-        item.style.bottom = "auto";
-
-        item.style.cursor = "grabbing";
-
-        item.setPointerCapture(event.pointerId);
-
-        function moveDecoration(e) {
-
-            const newLeft = Math.max(
-                0,
-                Math.min(
-                    rect.width - item.offsetWidth,
-                    startLeft + e.clientX - startX
-                )
-            );
-
-            const newTop = Math.max(
-                0,
-                Math.min(
-                    rect.height - item.offsetHeight,
-                    startTop + e.clientY - startY
-                )
-            );
-
-            item.style.left = newLeft + "px";
-            item.style.top = newTop + "px";
-        }
-
-        function stopDragging() {
-            item.style.cursor = "grab";
-
-            item.removeEventListener("pointermove", moveDecoration);
-            item.removeEventListener("pointerup", stopDragging);
-            item.removeEventListener("pointercancel", stopDragging);
-        }
-
-        item.addEventListener("pointermove", moveDecoration);
-        item.addEventListener("pointerup", stopDragging);
-        item.addEventListener("pointercancel", stopDragging);
-
-    });
+    restoreDecorationEvents();
 }
 
 // Clear decorations
 
 function clearDecorations() {
-    if (cardDecorations) {
-        cardDecorations.innerHTML = "";
-        selectedDecoration = null;
-    }
+
+    if (!cardDecorations || !cardDecorations.children.length) return;
+
+    saveHistory();
+
+    cardDecorations.innerHTML = "";
+    selectedDecoration = null;
+}
+
+// Undo
+
+function undoAction() {
+
+    if (!cardDecorations || undoStack.length === 0) return;
+
+    redoStack.push(cardDecorations.innerHTML);
+
+    cardDecorations.innerHTML = undoStack.pop();
+
+    selectedDecoration = null;
+
+    restoreDecorationEvents();
+}
+
+// Redo
+
+function redoAction() {
+
+    if (!cardDecorations || redoStack.length === 0) return;
+
+    undoStack.push(cardDecorations.innerHTML);
+
+    cardDecorations.innerHTML = redoStack.pop();
+
+    selectedDecoration = null;
+
+    restoreDecorationEvents();
 }
 
 // Apply theme when editor opens
@@ -268,11 +305,11 @@ function applyCardEffect(effect) {
         const particle = document.createElement("span");
 
         particle.className = className;
-
         particle.style.left = Math.random() * 95 + "%";
         particle.style.animationDelay = Math.random() * 4 + "s";
 
         if (effect === "snow") {
+
             particle.textContent =
                 symbols[Math.floor(Math.random() * symbols.length)];
 
@@ -284,18 +321,15 @@ function applyCardEffect(effect) {
         }
 
         else if (effect === "gold") {
+
             particle.textContent =
                 symbols[Math.floor(Math.random() * symbols.length)];
 
             particle.style.top = Math.random() * 90 + "%";
         }
 
-        else if (effect === "bokeh") {
-            particle.style.top = Math.random() * 90 + "%";
-            particle.style.animationDelay = Math.random() * 3 + "s";
-        }
+        else if (effect === "bokeh" || effect === "gradient") {
 
-        else if (effect === "gradient") {
             particle.style.top = Math.random() * 90 + "%";
             particle.style.animationDelay = Math.random() * 3 + "s";
         }
@@ -309,19 +343,29 @@ if (backgroundSelect) {
         applyCardEffect(this.value);
     });
 }
-// Decoration resizing
+
+// =====================================
+// DECORATION RESIZING
+// =====================================
 
 const decorationSize = document.getElementById("decoration-size");
 const decorationSizeValue = document.getElementById("decoration-size-value");
 
 if (decorationSize) {
+
+    decorationSize.addEventListener("pointerdown", function () {
+        if (selectedDecoration) saveHistory();
+    });
+
     decorationSize.addEventListener("input", function () {
 
         if (selectedDecoration) {
             selectedDecoration.style.fontSize = this.value + "px";
         }
 
-        decorationSizeValue.textContent = this.value + "px";
+        if (decorationSizeValue) {
+            decorationSizeValue.textContent = this.value + "px";
+        }
     });
 }
 
@@ -329,8 +373,10 @@ if (decorationSize) {
 
 function removeSelectedDecoration() {
 
-    if (selectedDecoration) {
-        selectedDecoration.remove();
-        selectedDecoration = null;
-    }
+    if (!selectedDecoration) return;
+
+    saveHistory();
+
+    selectedDecoration.remove();
+    selectedDecoration = null;
 }
