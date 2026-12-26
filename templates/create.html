@@ -81,7 +81,19 @@
 <button type="button" onclick="clearDecorations()">
     Clear Decorations
 </button>
+<label for="decoration-size">Resize Selected Decoration</label>
+<input
+    type="range"
+    id="decoration-size"
+    min="20"
+    max="100"
+    value="35"
+>
+<p id="decoration-size-value">35px</p>
 
+<button type="button" onclick="removeSelectedDecoration()">
+    Remove Selected Decoration
+</button>
         <label for="background-select">
     Choose Card Background
 </label>
