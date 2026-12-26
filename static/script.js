@@ -577,7 +577,15 @@ function prepareExportClone(clonedDocument) {
     clonedCard.style.overflow = "hidden";
 
     clonedCard.style.position = "relative";
+const selectedTheme =
+    localStorage.getItem("selectedTheme") || "classic";
 
+const design = themeDesigns[selectedTheme];
+
+if (design) {
+    clonedCard.style.background =
+        `linear-gradient(145deg, ${design[0]}, ${design[1]})`;
+}
     const decorationLayer =
         clonedCard.querySelector("#card-decorations");
 
