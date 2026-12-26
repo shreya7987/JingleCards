@@ -670,12 +670,19 @@ async function generateCardImage() {
         clonedDocument.getElementById("card-effects");
 
     if (effects) {
-        effects.querySelectorAll(".snowflake-effect").forEach(item => {
+        const snowflakes =
+            effects.querySelectorAll(".snowflake-effect");
+
+        snowflakes.forEach((item, index) => {
             item.style.animation = "none";
             item.style.opacity = "1";
             item.style.transform = "none";
+
+            // Distribute snowflakes across the card.
+            item.style.top = (index * 37 % 85) + "%";
         });
     }
+            }
             }
         });
 
