@@ -1,3 +1,7 @@
+/* =====================================
+   JINGLECARDS - GLOBAL STYLES
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -9,6 +13,27 @@ body {
     background: #071b18;
     color: white;
 }
+
+button {
+    padding: 16px 35px;
+    border: 1px solid #e8c779;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #d8ad58, #f4dfaa);
+    color: #17352a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #d8ad5855;
+}
+
+/* =====================================
+   WELCOME PAGE
+===================================== */
 
 .welcome {
     min-height: 100vh;
@@ -59,23 +84,6 @@ h2 {
     max-width: 550px;
 }
 
-button {
-    padding: 16px 35px;
-    border: 1px solid #e8c779;
-    border-radius: 35px;
-    background: linear-gradient(135deg, #d8ad58, #f4dfaa);
-    color: #17352a;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px #d8ad5855;
-}
-
 .footer-text {
     margin-top: 55px;
     color: #c8d4c9;
@@ -90,9 +98,10 @@ button:hover {
     color: #f5e6bd;
     opacity: 0.6;
 }
-/* =================================
-   JINGLECARDS - THEMES PAGE
-================================= */
+
+/* =====================================
+   THEMES PAGE
+===================================== */
 
 .themes-page {
     min-height: 100vh;
@@ -144,10 +153,12 @@ button:hover {
     border: 1px solid #ffffff30;
     background: #ffffff0c;
     backdrop-filter: blur(12px);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     transition: 0.35s ease;
 }
 
@@ -182,7 +193,7 @@ button:hover {
     border-radius: 30px;
 }
 
-/* Individual theme accents */
+/* Individual themes */
 
 .red-theme {
     background: linear-gradient(145deg, #722d30, #183c30);
@@ -232,8 +243,6 @@ button:hover {
     background: linear-gradient(145deg, #315d70, #48305f);
 }
 
-/* Footer */
-
 .themes-footer {
     text-align: center;
     margin-top: 55px;
@@ -241,38 +250,18 @@ button:hover {
     font-size: 14px;
 }
 
-/* Responsive layout */
-
-@media (max-width: 900px) {
-    .theme-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    .themes-page {
-        padding: 35px 15px;
-    }
-
-    .theme-container {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .theme-card {
-        min-height: 250px;
-    }
-}
-/* =================================
-   JINGLECARDS - CARD EDITOR
-================================= */
+/* =====================================
+   EDITOR PAGE
+===================================== */
 
 .editor-page {
     min-height: 100vh;
     padding: 35px 20px;
+
     background:
         radial-gradient(circle at top, #285344, transparent 55%),
         linear-gradient(135deg, #061713, #123c30, #061713);
+
     color: white;
 }
 
@@ -295,11 +284,16 @@ button:hover {
 .editor-container {
     max-width: 1100px;
     margin: auto;
+
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     gap: 35px;
     align-items: center;
 }
+
+/* =====================================
+   CHRISTMAS CARD
+===================================== */
 
 .card-preview {
     padding: 30px;
@@ -313,17 +307,22 @@ button:hover {
     min-height: 420px;
     padding: 45px 25px;
     border-radius: 15px;
+
     background:
         radial-gradient(circle at top, #34714d, transparent 65%),
         linear-gradient(145deg, #174b34, #08271d);
+
     border: 5px double #e8c779;
     box-shadow: 0 15px 40px #0006;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+
     position: relative;
+    overflow: hidden;
     overflow-wrap: anywhere;
 }
 
@@ -347,6 +346,167 @@ button:hover {
     font-style: italic;
 }
 
+#card-title,
+#card-message,
+#card-signature {
+    position: relative;
+    z-index: 3;
+}
+
+/* =====================================
+   INTERACTIVE DECORATIONS
+===================================== */
+
+#card-decorations {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.card-decoration {
+    position: absolute;
+    font-size: 35px;
+
+    filter: drop-shadow(0 3px 5px #0005);
+
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+
+    cursor: grab;
+    animation: decorationPop 0.4s ease;
+}
+
+.card-decoration:active {
+    cursor: grabbing;
+}
+
+.card-decoration.selected-decoration {
+    outline: 2px dashed #f8df91;
+    outline-offset: 5px;
+    border-radius: 8px;
+    filter: drop-shadow(0 0 8px gold);
+}
+
+@keyframes decorationPop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* =====================================
+   CARD EFFECTS
+===================================== */
+
+#card-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.snowflake-effect {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.85;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(460px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle-effect {
+    position: absolute;
+    color: #ffe69a;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+.bokeh-effect {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #fff1b8;
+    box-shadow: 0 0 15px 5px #ffe9a066;
+    animation: bokehGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes bokehGlow {
+    from {
+        opacity: 0.2;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: scale(1.5);
+    }
+}
+
+.aurora-effect {
+    position: absolute;
+    width: 90px;
+    height: 3px;
+    border-radius: 50%;
+    background: #d9f5ff;
+    box-shadow: 0 0 15px 5px #b9eaff66;
+    animation: auroraShimmer 4s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShimmer {
+    from {
+        opacity: 0.1;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translateX(20px);
+    }
+}
+
+/* =====================================
+   EDITOR CONTROLS
+===================================== */
+
 .editor-controls {
     padding: 30px;
     border-radius: 22px;
@@ -366,7 +526,8 @@ button:hover {
 }
 
 .editor-controls textarea,
-.editor-controls input {
+.editor-controls input,
+.editor-controls select {
     width: 100%;
     padding: 14px;
     border: 1px solid #ffffff40;
@@ -384,59 +545,16 @@ button:hover {
 }
 
 .editor-controls textarea:focus,
-.editor-controls input:focus {
+.editor-controls input:focus,
+.editor-controls select:focus {
     border-color: #e8c779;
 }
 
-/* Responsive layout */
-
-@media (max-width: 750px) {
-    .editor-container {
-        grid-template-columns: 1fr;
-    }
-
-    #christmas-card {
-        min-height: 350px;
-    }
-}
-/* =================================
-   CHRISTMAS CARD DECORATIONS
-================================= */
-
-#card-decorations {
-    position: absolute;
-    top: 18px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    pointer-events: none;
-}
-
-.card-decoration {
-    font-size: 38px;
-    filter: drop-shadow(0 3px 5px #0005);
-    animation: decorationPop 0.4s ease;
-}
-
-@keyframes decorationPop {
-    from {
-        transform: scale(0);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-/* Decoration selector */
+/* Decoration and font selectors */
 
 #decoration-select,
-#font-select {
+#font-select,
+#background-select {
     width: 100%;
     padding: 14px;
     margin-top: 10px;
@@ -447,187 +565,23 @@ button:hover {
     font-size: 15px;
     font-family: Georgia, serif;
 }
-/* =================================
-   CREATIVE DECORATION PLACEMENT
-================================= */
 
-#card-decorations {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+/* Decoration buttons */
+
+.decoration-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
 }
 
-.card-decoration {
-    position: absolute;
-    font-size: 35px;
-    filter: drop-shadow(0 3px 5px #0005);
-    animation: decorationPop 0.4s ease;
+.decoration-options button {
+    padding: 12px 18px;
+    font-size: 14px;
+    border-radius: 12px;
 }
 
-.card-decoration:nth-child(6n + 1) {
-    top: 12%;
-    left: 10%;
-}
-
-.card-decoration:nth-child(6n + 2) {
-    top: 12%;
-    right: 10%;
-}
-
-.card-decoration:nth-child(6n + 3) {
-    top: 45%;
-    left: 7%;
-}
-
-.card-decoration:nth-child(6n + 4) {
-    top: 45%;
-    right: 7%;
-}
-
-.card-decoration:nth-child(6n + 5) {
-    bottom: 12%;
-    left: 18%;
-}
-
-.card-decoration:nth-child(6n + 6) {
-    bottom: 12%;
-    right: 18%;
-}
-
- .card-decoration {
-    pointer-events: auto;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-    cursor: grab;
-}
-
-.card-decoration:active {
-    cursor: grabbing;
-}
-.card-decoration.selected-decoration {
-    outline: 2px dashed #f8df91;
-    outline-offset: 5px;
-    border-radius: 8px;
-    filter: drop-shadow(0 0 8px gold);
-}
-
-/* =================================
-   ANIMATED CARD EFFECTS LAYER
-================================= */
-
-#card-effects {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    border-radius: 10px;
-    z-index: 1;
-}
-
-#card-decorations {
-    z-index: 2;
-}
-
-#card-title,
-#card-message,
-#card-signature {
-    position: relative;
-    z-index: 3;
-}
-/* =================================
-   CHRISTMAS ANIMATIONS
-================================= */
-
-/* Falling snowflakes */
-
-.snowflake-effect {
-    position: absolute;
-    top: -30px;
-    color: white;
-    opacity: 0.85;
-    animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-    0% {
-        transform: translateY(-30px) rotate(0deg);
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.9;
-    }
-    100% {
-        transform: translateY(460px) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* Golden sparkles */
-
-.sparkle-effect {
-    position: absolute;
-    color: #ffe69a;
-    animation: sparkle 2s ease-in-out infinite;
-}
-
-@keyframes sparkle {
-    0%, 100% {
-        opacity: 0.15;
-        transform: scale(0.5);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.4);
-    }
-}
-
-/* Glowing bokeh lights */
-
-.bokeh-effect {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: #fff1b8;
-    box-shadow: 0 0 15px 5px #ffe9a066;
-    animation: bokehGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes bokehGlow {
-    from {
-        opacity: 0.2;
-        transform: scale(0.6);
-    }
-    to {
-        opacity: 0.9;
-        transform: scale(1.5);
-    }
-}
-
-/* Aurora shimmer */
-
-.aurora-effect {
-    position: absolute;
-    width: 90px;
-    height: 3px;
-    border-radius: 50%;
-    background: #d9f5ff;
-    box-shadow: 0 0 15px 5px #b9eaff66;
-    animation: auroraShimmer 4s ease-in-out infinite alternate;
-}
-
-@keyframes auroraShimmer {
-    from {
-        opacity: 0.1;
-        transform: translateX(-20px);
-    }
-    to {
-        opacity: 0.8;
-        transform: translateX(20px);
-    }
-}
-/* Undo and Redo controls */
+/* Undo and Redo */
 
 .history-buttons {
     display: flex;
@@ -648,8 +602,9 @@ button:hover {
 .history-buttons button:hover {
     background: linear-gradient(135deg, #276343, #174b34);
 }
+
 /* =====================================
-   JINGLECARDS - PREVIEW MODE
+   PREVIEW MODE
 ===================================== */
 
 .preview-actions {
@@ -675,7 +630,7 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* Full-screen preview layout */
+/* Preview layout */
 
 body.editor-page:has(#edit-button:not([hidden])) {
     min-height: 100vh;
@@ -705,4 +660,51 @@ body.editor-page:has(#edit-button:not([hidden])) #christmas-card {
 
 body.editor-page:has(#edit-button:not([hidden])) .preview-actions {
     margin-top: 25px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+    .theme-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .editor-container {
+        grid-template-columns: 1fr;
+    }
+
+    #christmas-card {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 550px) {
+    .themes-page {
+        padding: 35px 15px;
+    }
+
+    .theme-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .theme-card {
+        min-height: 250px;
+    }
+
+    .editor-page {
+        padding: 25px 12px;
+    }
+
+    .card-preview {
+        padding: 15px;
+    }
+
+    .preview-actions {
+        flex-wrap: wrap;
+    }
 }
