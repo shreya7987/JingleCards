@@ -697,57 +697,117 @@ async function generateCardImage() {
 async function downloadCard() {
     const card = document.getElementById("christmas-card");
 
-    if (!card || typeof GIF === "undefined") {
-        alert("GIF library is not available. Please refresh.");
+    if (!card || typeof GIF === "undefined" ||
+        typeof html2canvas === "undefined") {
+        alert("Required export libraries are not available.");
         return;
     }
 
+    let workerURL = null;
+
     try {
-        const workerResponse = await fetch(
+        const response = await fetch(
             "https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js"
         );
 
-        if (!workerResponse.ok) {
-            throw new Error("Could not load GIF worker.");
+        if (!response.ok) {
+            throw new Error("GIF worker could not be loaded.");
         }
 
-        const workerCode = await workerResponse.text();
-
+        const workerCode = await response.text();
         const workerBlob = new Blob(
             [workerCode],
             { type: "application/javascript" }
         );
 
-        const workerURL = URL.createObjectURL(workerBlob);
+        workerURL = URL.createObjectURL(workerBlob);
 
-        const gif = new GIF({
-            workers: 2,
-            quality: 10,
-            workerScript: workerURL,
-            width: card.offsetWidth,
-            height: card.offsetHeight
-        });
-
-        const totalFrames = 12;
+        const totalFrames = 20;
         const frameDelay = 150;
+        const frameCanvases = [];
 
+        // Capture each frame with consistent dimensions
         for (let i = 0; i < totalFrames; i++) {
+            const elapsed = (i * frameDelay) / 1000;
+
             const canvas = await html2canvas(card, {
                 scale: 1,
                 useCORS: true,
                 backgroundColor: null,
-                logging: false
+                logging: false,
+                width: card.offsetWidth,
+                height: card.offsetHeight,
+
+                onclone: function (clonedDocument) {
+                    const clonedCard =
+                        clonedDocument.getElementById("christmas-card");
+
+                    if (!clonedCard) return;
+
+                    clonedCard.style.width = card.offsetWidth + "px";
+                    clonedCard.style.height = card.offsetHeight + "px";
+                    clonedCard.style.overflow = "hidden";
+
+                    // Preserve decoration layer
+                    const decorationLayer =
+                        clonedCard.querySelector("#card-decorations");
+
+                    if (decorationLayer) {
+                        decorationLayer.style.zIndex = "2";
+                    }
+
+                    clonedCard.querySelectorAll(".card-decoration")
+                        .forEach(item => {
+                            item.style.pointerEvents = "none";
+                            item.classList.remove("selected-decoration");
+                        });
+
+                    // Preserve and advance animated effects
+                    const effectLayer =
+                        clonedCard.querySelector("#card-effects");
+
+                    if (effectLayer) {
+                        effectLayer.style.zIndex = "1";
+
+                        effectLayer.querySelectorAll("*").forEach(item => {
+                            const styles =
+                                clonedDocument.defaultView.getComputedStyle(item);
+
+                            const originalDelay =
+                                parseFloat(styles.animationDelay) || 0;
+
+                            item.style.animationPlayState = "running";
+                            item.style.animationDelay =
+                                (originalDelay - elapsed) + "s";
+                        });
+                    }
+                }
             });
 
-            gif.addFrame(canvas, {
-                delay: frameDelay,
-                copy: true
-            });
+            frameCanvases.push(canvas);
 
             await new Promise(resolve =>
                 setTimeout(resolve, frameDelay)
             );
         }
+
+        // Use the exact captured dimensions
+        const firstFrame = frameCanvases[0];
+
+        const gif = new GIF({
+            workers: 2,
+            quality: 8,
+            workerScript: workerURL,
+            width: firstFrame.width,
+            height: firstFrame.height
+        });
+
+        frameCanvases.forEach(canvas => {
+            gif.addFrame(canvas, {
+                delay: frameDelay,
+                copy: true
+            });
+        });
 
         gif.on("finished", blob => {
             const url = URL.createObjectURL(blob);
@@ -774,10 +834,17 @@ async function downloadCard() {
         gif.render();
 
     } catch (error) {
-        console.error("GIF generation error:", error);
-        alert("Unable to create the animated card. Please try again.");
+        console.error("GIF export error:", error);
+
+        if (workerURL) {
+            URL.revokeObjectURL(workerURL);
+        }
+
+        alert("Unable to generate your animated card. Please try again.");
     }
 }
+
+            
 // Open share panel
 
 function shareCard() {
