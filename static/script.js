@@ -89,6 +89,35 @@ if (fontSelect && christmasCard) {
 
 const cardDecorations = document.getElementById("card-decorations");
 let selectedDecoration = null;
+// Undo and Redo history
+
+let undoStack = [];
+let redoStack = [];
+
+function saveHistory() {
+    undoStack.push(cardDecorations.innerHTML);
+    redoStack = [];
+}
+
+function undoAction() {
+    if (undoStack.length === 0) return;
+
+    redoStack.push(cardDecorations.innerHTML);
+
+    cardDecorations.innerHTML = undoStack.pop();
+
+    selectedDecoration = null;
+}
+
+function redoAction() {
+    if (redoStack.length === 0) return;
+
+    undoStack.push(cardDecorations.innerHTML);
+
+    cardDecorations.innerHTML = redoStack.pop();
+
+    selectedDecoration = null;
+}
 // Add decorations
 
 function addDecoration(decoration) {
