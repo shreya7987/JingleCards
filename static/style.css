@@ -509,3 +509,14 @@ if (backgroundSelect && christmasCard) {
 
     });
 }
+ .card-decoration {
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: grab;
+}
+
+.card-decoration:active {
+    cursor: grabbing;
+}
