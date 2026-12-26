@@ -493,3 +493,19 @@ button:hover {
     bottom: 12%;
     right: 18%;
 }
+// =====================================
+// CARD BACKGROUND SELECTION
+// =====================================
+
+const backgroundSelect = document.getElementById("background-select");
+
+if (backgroundSelect && christmasCard) {
+
+    backgroundSelect.addEventListener("change", function () {
+
+        const selectedBackground = this.value;
+
+        christmasCard.dataset.background = selectedBackground;
+
+    });
+}
