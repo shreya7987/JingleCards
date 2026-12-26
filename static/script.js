@@ -713,18 +713,36 @@ async function downloadPNG() {
 async function downloadCard() {
     const card = document.getElementById("christmas-card");
 
-    if (
-        !card ||
-        typeof GIF === "undefined" ||
-        typeof html2canvas === "undefined"
-    ) {
+    if (!card || typeof GIF === "undefined") {
         alert("Required export libraries are not available.");
         return;
     }
 
     let workerURL = null;
+    let imageURL = null;
 
     try {
+        // Generate the card using the working PNG method.
+        const imageBlob = await generateCardImage();
+
+        if (!imageBlob) return;
+
+        imageURL = URL.createObjectURL(imageBlob);
+
+        const image = new Image();
+        image.src = imageURL;
+
+        await image.decode();
+
+        // Create one consistent canvas.
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+
+        // Load GIF worker.
         const response = await fetch(
             "https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js"
         );
@@ -742,88 +760,24 @@ async function downloadCard() {
 
         workerURL = URL.createObjectURL(workerBlob);
 
-        const totalFrames = 12;
-        const frameDelay = 180;
-
-        const frameCanvases = [];
-
-        for (let i = 0; i < totalFrames; i++) {
-            const elapsed = (i * frameDelay) / 1000;
-
-            const canvas = await html2canvas(card, {
-                scale: 1,
-                useCORS: true,
-                backgroundColor: null,
-                logging: false,
-                width: card.offsetWidth,
-                height: card.offsetHeight,
-
-                onclone: function (clonedDocument) {
-                    prepareExportClone(clonedDocument);
-
-                    const clonedCard =
-                        clonedDocument.getElementById("christmas-card");
-
-                    if (!clonedCard) return;
-
-                    // Keep the decoration layer visible.
-                    const decorationLayer =
-                        clonedCard.querySelector("#card-decorations");
-
-                    if (decorationLayer) {
-                        decorationLayer.style.zIndex = "2";
-                    }
-
-                    // Advance animated effects for each frame.
-                    const effectLayer =
-                        clonedCard.querySelector("#card-effects");
-
-                    if (effectLayer) {
-                        effectLayer.querySelectorAll("*")
-                            .forEach(item => {
-                                const styles =
-                                    clonedDocument.defaultView
-                                        .getComputedStyle(item);
-
-                                const originalDelay =
-                                    parseFloat(styles.animationDelay) || 0;
-
-                                item.style.animationPlayState = "running";
-
-                                item.style.animationDelay =
-                                    (originalDelay - elapsed) + "s";
-                            });
-                    }
-                }
-            });
-
-            frameCanvases.push(canvas);
-
-            await new Promise(resolve =>
-                setTimeout(resolve, frameDelay)
-            );
-        }
-
-        const firstFrame = frameCanvases[0];
-
         const gif = new GIF({
             workers: 2,
             quality: 8,
             workerScript: workerURL,
-            width: firstFrame.width,
-            height: firstFrame.height
+            width: canvas.width,
+            height: canvas.height
         });
 
-        frameCanvases.forEach(canvas => {
+        // Add consistent frames.
+        for (let i = 0; i < 12; i++) {
             gif.addFrame(canvas, {
-                delay: frameDelay,
+                delay: 180,
                 copy: true
             });
-        });
+        }
 
         gif.on("finished", function (blob) {
             const url = URL.createObjectURL(blob);
-
             const link = document.createElement("a");
 
             link.href = url;
@@ -835,6 +789,7 @@ async function downloadCard() {
 
             setTimeout(() => {
                 URL.revokeObjectURL(url);
+                URL.revokeObjectURL(imageURL);
 
                 if (workerURL) {
                     URL.revokeObjectURL(workerURL);
@@ -843,6 +798,8 @@ async function downloadCard() {
         });
 
         gif.on("abort", function () {
+            URL.revokeObjectURL(imageURL);
+
             if (workerURL) {
                 URL.revokeObjectURL(workerURL);
             }
@@ -855,9 +812,8 @@ async function downloadCard() {
     } catch (error) {
         console.error("GIF export error:", error);
 
-        if (workerURL) {
-            URL.revokeObjectURL(workerURL);
-        }
+        if (imageURL) URL.revokeObjectURL(imageURL);
+        if (workerURL) URL.revokeObjectURL(workerURL);
 
         alert("Unable to generate your animated card. Please try again.");
     }
