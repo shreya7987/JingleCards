@@ -92,3 +92,23 @@ if (fontSelect) {
             selectedFont;
     });
 }
+// Christmas decoration selection
+
+const decorationSelect = document.getElementById("decoration-select");
+const decorationPreview = document.getElementById("decoration-preview");
+
+if (decorationSelect && decorationPreview) {
+    decorationSelect.addEventListener("change", function () {
+
+        const decoration = this.value;
+
+        if (decoration) {
+            const item = document.createElement("span");
+
+            item.textContent = decoration;
+            item.className = "card-decoration";
+
+            decorationPreview.appendChild(item);
+        }
+    });
+}
