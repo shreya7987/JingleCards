@@ -648,3 +648,61 @@ button:hover {
 .history-buttons button:hover {
     background: linear-gradient(135deg, #276343, #174b34);
 }
+/* =====================================
+   JINGLECARDS - PREVIEW MODE
+===================================== */
+
+.preview-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.preview-actions button {
+    padding: 12px 24px;
+    border: 1px solid #e8c779;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #174b34, #08271d);
+    color: #f5e6bd;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.preview-actions button:hover {
+    background: linear-gradient(135deg, #276343, #174b34);
+    transform: translateY(-2px);
+}
+
+/* Full-screen preview layout */
+
+body.editor-page:has(#edit-button:not([hidden])) {
+    min-height: 100vh;
+}
+
+body.editor-page:has(#edit-button:not([hidden])) .editor-header {
+    display: none;
+}
+
+body.editor-page:has(#edit-button:not([hidden])) .editor-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+body.editor-page:has(#edit-button:not([hidden])) .card-preview {
+    width: 100%;
+    max-width: 750px;
+}
+
+body.editor-page:has(#edit-button:not([hidden])) #christmas-card {
+    min-height: 480px;
+}
+
+body.editor-page:has(#edit-button:not([hidden])) .preview-actions {
+    margin-top: 25px;
+}
