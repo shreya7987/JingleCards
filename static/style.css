@@ -447,3 +447,49 @@ button:hover {
     font-size: 15px;
     font-family: Georgia, serif;
 }
+/* =================================
+   CREATIVE DECORATION PLACEMENT
+================================= */
+
+#card-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.card-decoration {
+    position: absolute;
+    font-size: 35px;
+    filter: drop-shadow(0 3px 5px #0005);
+    animation: decorationPop 0.4s ease;
+}
+
+.card-decoration:nth-child(6n + 1) {
+    top: 12%;
+    left: 10%;
+}
+
+.card-decoration:nth-child(6n + 2) {
+    top: 12%;
+    right: 10%;
+}
+
+.card-decoration:nth-child(6n + 3) {
+    top: 45%;
+    left: 7%;
+}
+
+.card-decoration:nth-child(6n + 4) {
+    top: 45%;
+    right: 7%;
+}
+
+.card-decoration:nth-child(6n + 5) {
+    bottom: 12%;
+    left: 18%;
+}
+
+.card-decoration:nth-child(6n + 6) {
+    bottom: 12%;
+    right: 18%;
+}
