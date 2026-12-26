@@ -530,14 +530,9 @@ function removeSelectedDecoration() {
 
 function previewCard() {
 
-    const editorTools =
-        document.getElementById("editor-tools");
-
-    const previewButton =
-        document.getElementById("preview-button");
-
-    const editButton =
-        document.getElementById("edit-button");
+    const editorTools = document.getElementById("editor-tools");
+    const previewButton = document.getElementById("preview-button");
+    const editButton = document.getElementById("edit-button");
 
     if (editorTools) {
         editorTools.style.display = "none";
@@ -550,25 +545,25 @@ function previewCard() {
     if (editButton) {
         editButton.hidden = false;
     }
+
+    // Disable interaction with every decoration
+    if (cardDecorations) {
+        cardDecorations.querySelectorAll(".card-decoration").forEach(item => {
+            item.style.setProperty("pointer-events", "none", "important");
+        });
+    }
+
     if (christmasCard) {
-    christmasCard.style.pointerEvents = "none";
+        christmasCard.style.pointerEvents = "none";
     }
 }
 
-// =====================================
-// RETURN TO EDIT MODE
-// =====================================
 
 function editCard() {
 
-    const editorTools =
-        document.getElementById("editor-tools");
-
-    const previewButton =
-        document.getElementById("preview-button");
-
-    const editButton =
-        document.getElementById("edit-button");
+    const editorTools = document.getElementById("editor-tools");
+    const previewButton = document.getElementById("preview-button");
+    const editButton = document.getElementById("edit-button");
 
     if (editorTools) {
         editorTools.style.display = "block";
@@ -581,7 +576,15 @@ function editCard() {
     if (editButton) {
         editButton.hidden = true;
     }
+
+    // Restore decoration interaction
+    if (cardDecorations) {
+        cardDecorations.querySelectorAll(".card-decoration").forEach(item => {
+            item.style.removeProperty("pointer-events");
+        });
+    }
+
     if (christmasCard) {
-    christmasCard.style.pointerEvents = "auto";
+        christmasCard.style.pointerEvents = "auto";
     }
 }
