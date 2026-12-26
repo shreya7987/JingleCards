@@ -194,20 +194,90 @@ function clearDecorations() {
 // Apply theme when editor opens
 
 applyTheme();
+
 // =====================================
-// CARD BACKGROUND SELECTION
+// CARD BACKGROUND EFFECTS
 // =====================================
 
 const backgroundSelect = document.getElementById("background-select");
+const cardEffects = document.getElementById("card-effects");
 
-if (backgroundSelect && christmasCard) {
+function applyCardEffect(effect) {
 
+    if (!cardEffects) return;
+
+    cardEffects.innerHTML = "";
+
+    let count = 0;
+    let className = "";
+    let symbols = [];
+
+    if (effect === "snow") {
+        count = 25;
+        className = "snowflake-effect";
+        symbols = ["❄", "❅", "❆"];
+    }
+
+    else if (effect === "gold") {
+        count = 20;
+        className = "sparkle-effect";
+        symbols = ["✨", "✦", "✧"];
+    }
+
+    else if (effect === "bokeh") {
+        count = 14;
+        className = "bokeh-effect";
+    }
+
+    else if (effect === "gradient") {
+        count = 7;
+        className = "aurora-effect";
+    }
+
+    for (let i = 0; i < count; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = className;
+
+        particle.style.left = Math.random() * 95 + "%";
+        particle.style.animationDelay = Math.random() * 4 + "s";
+
+        if (effect === "snow") {
+            particle.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            particle.style.fontSize =
+                (12 + Math.random() * 15) + "px";
+
+            particle.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+        }
+
+        else if (effect === "gold") {
+            particle.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            particle.style.top = Math.random() * 90 + "%";
+        }
+
+        else if (effect === "bokeh") {
+            particle.style.top = Math.random() * 90 + "%";
+            particle.style.animationDelay = Math.random() * 3 + "s";
+        }
+
+        else if (effect === "gradient") {
+            particle.style.top = Math.random() * 90 + "%";
+            particle.style.animationDelay = Math.random() * 3 + "s";
+        }
+
+        cardEffects.appendChild(particle);
+    }
+}
+
+if (backgroundSelect) {
     backgroundSelect.addEventListener("change", function () {
-
-        const selectedBackground = this.value;
-
-        christmasCard.dataset.background = selectedBackground;
-
+        applyCardEffect(this.value);
     });
 }
 // Decoration resizing
