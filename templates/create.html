@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your Card | JingleCards</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="editor-page">
+
+    <header class="editor-header">
+        <h1>✨ Create Your Christmas Card ✨</h1>
+        <p>Bring your Christmas wishes to life!</p>
+    </header>
+
+    <main class="editor-container">
+
+        <section class="card-preview">
+            <div id="christmas-card">
+                <h2 id="card-title">Merry Christmas</h2>
+                <p id="card-message">
+                    Wishing you a season filled with joy and magic!
+                </p>
+                <p id="card-signature">With love ❤️</p>
+            </div>
+        </section>
+
+        <section class="editor-controls">
+            <h2>Personalise Your Card</h2>
+
+            <label for="message-input">Your message</label>
+            <textarea id="message-input"
+                      placeholder="Write your Christmas wishes..."></textarea>
+
+            <label for="signature-input">Your signature</label>
+            <input type="text"
+                   id="signature-input"
+                   placeholder="From...">
+
+        </section>
+
+    </main>
+
+</body>
+</html>
