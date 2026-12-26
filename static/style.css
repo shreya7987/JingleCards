@@ -627,3 +627,24 @@ button:hover {
         transform: translateX(20px);
     }
 }
+/* Undo and Redo controls */
+
+.history-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.history-buttons button {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #e8c779;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #174b34, #08271d);
+    color: #f5e6bd;
+    font-size: 14px;
+}
+
+.history-buttons button:hover {
+    background: linear-gradient(135deg, #276343, #174b34);
+}
